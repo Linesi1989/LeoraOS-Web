@@ -1,14 +1,14 @@
-# Maintainer: Hollman Leonardo <release@leoraos.org>
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
 pkgname=leora-aitana-bin
 pkgver=1.0.0
 pkgrel=1
-pkgdesc="Local-first voice assistant with offline Ollama fallback, call interpreter, and Second Brain"
+pkgdesc="Local-first voice assistant with expressive DSP profiles, Ollama fallback, and Second Brain"
 arch=('any')
-url="https://leoraos.pages.dev"
+url="https://linesi1989.github.io/LeoraOS-Web"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
-source=("https://leoraos.pages.dev/downloads/leora-aitana_${pkgver}_all.deb")
-sha256sums=('345bdc5eae0ad9dbebffe358f3fd0b657f8e18f489f661a07e8b7abcfab6bade')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-aitana_${pkgver}_all.deb")
+sha256sums=('8e77e249bc07f7dfbf2c957ba4f81f22ba12cf7476c112c0f13cbe9c78237d60')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"

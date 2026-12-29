@@ -1,0 +1,19 @@
+name: leora-chess
+base: core22
+version: '1.0.0'
+summary: Tactical 3D WebGL and lightweight 2D chess with AI engine, puzzles, and LAN pl
+description: |
+  LeoraChess 3D combines GPU-accelerated WebGL boards, an offline 2D mode, tactical puzzles, and local Wi-Fi multiplayer.
+grade: stable
+confinement: strict
+
+apps:
+  leora-chess:
+    command: usr/local/bin/leora-chess
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-chess:
+    plugin: dump
+    source: ../../site/downloads/leora-chess_1.0.0_all.deb
+    source-type: deb

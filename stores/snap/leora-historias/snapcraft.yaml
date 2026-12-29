@@ -1,0 +1,19 @@
+name: leora-historias
+base: core22
+version: '1.0.0'
+summary: Multi-voice narrated stories studio and offline story player
+description: |
+  LeoraHistorias brings interactive and narrated multi-voice stories with local speech synthesis and chapter control.
+grade: stable
+confinement: strict
+
+apps:
+  leora-historias:
+    command: usr/local/bin/leora-historias
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-historias:
+    plugin: dump
+    source: ../../site/downloads/leora-historias_1.0.0_all.deb
+    source-type: deb

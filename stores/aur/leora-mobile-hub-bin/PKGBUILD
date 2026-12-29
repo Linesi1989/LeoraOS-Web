@@ -1,14 +1,14 @@
-# Maintainer: Hollman Leonardo <release@leoraos.org>
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
 pkgname=leora-mobile-hub-bin
 pkgver=1.0.0
 pkgrel=1
-pkgdesc="LAN Continuity bridge connecting Android phones and tablets with LeoraPC"
+pkgdesc="LAN Continuity bridge connecting Android phones and tablets with your Linux PC"
 arch=('any')
-url="https://leoraos.pages.dev"
+url="https://linesi1989.github.io/LeoraOS-Web"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
-source=("https://leoraos.pages.dev/downloads/leora-mobile-hub_${pkgver}_all.deb")
-sha256sums=('f360d34a8187f795cebe19af8e7294c00216f2ccf81d2cd83c8865a16e1f4464')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-mobile-hub_${pkgver}_all.deb")
+sha256sums=('a2c17517b0daaecfb50dcd2ad8ebb89475601c1dfd5dc440fca352e334941cb0')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"

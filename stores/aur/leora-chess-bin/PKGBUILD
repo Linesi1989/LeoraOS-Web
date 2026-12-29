@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
+pkgname=leora-chess-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Tactical 3D WebGL and lightweight 2D chess with AI engine, puzzles, and LAN play"
+arch=('any')
+url="https://linesi1989.github.io/LeoraOS-Web"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-gobject' 'webkit2gtk-4.1' 'leora-runtime-bin')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-chess_${pkgver}_all.deb")
+sha256sums=('f3fe113c5f0456b53f0ef3625224e081ae082fc282624cd8a4314c2de3788dab')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

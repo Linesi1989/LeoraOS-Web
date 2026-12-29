@@ -1,0 +1,19 @@
+name: leora-deck
+base: core22
+version: '1.0.0'
+summary: Local Wi-Fi Stream Deck connecting your Android phone to Linux actions and med
+description: |
+  Turn your Android phone into a responsive LAN Stream Deck to control media, shortcuts, and live system approvals on Linux.
+grade: stable
+confinement: strict
+
+apps:
+  leora-deck:
+    command: usr/local/bin/leora-deck
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-deck:
+    plugin: dump
+    source: ../../site/downloads/leora-deck_1.0.0_all.deb
+    source-type: deb

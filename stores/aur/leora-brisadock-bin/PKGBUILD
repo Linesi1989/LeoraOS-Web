@@ -1,14 +1,14 @@
-# Maintainer: Hollman Leonardo <release@leoraos.org>
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
 pkgname=leora-brisadock-bin
 pkgver=1.0.0
 pkgrel=1
-pkgdesc="Multi-monitor Liquid Glass dock with smooth magnification, folder stacks, and Applications drawer"
+pkgdesc="Liquid Glass desktop dock with spring physics, app groups, and live window previews"
 arch=('any')
-url="https://leoraos.pages.dev"
-license=('GPL-3.0-or-later')
+url="https://linesi1989.github.io/LeoraOS-Web"
+license=('MIT')
 depends=('python' 'ffmpeg')
-source=("https://leoraos.pages.dev/downloads/leora-brisadock_${pkgver}_all.deb")
-sha256sums=('a2b15e82c26e31f65ebe30a742124dd53f08d1b6e01d9978b7c8d09c7533fbb9')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-brisadock_${pkgver}_all.deb")
+sha256sums=('7dcb3b7cfd688e37cbf19d7f42517457b15eb0e4649e2c26c7e437204146a7b1')
 
 package() {
   bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"

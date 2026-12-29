@@ -1,0 +1,15 @@
+pkgbase = leora-chess-bin
+	pkgdesc = Tactical 3D WebGL and lightweight 2D chess with AI engine, puzzles, and LAN play
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://linesi1989.github.io/LeoraOS-Web
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-gobject
+	depends = webkit2gtk-4.1
+	depends = leora-runtime-bin
+	source = https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-chess_1.0.0_all.deb
+	sha256sums = f3fe113c5f0456b53f0ef3625224e081ae082fc282624cd8a4314c2de3788dab
+
+pkgname = leora-chess-bin

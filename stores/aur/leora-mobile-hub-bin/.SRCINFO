@@ -1,0 +1,15 @@
+pkgbase = leora-mobile-hub-bin
+	pkgdesc = LAN Continuity bridge connecting Android phones and tablets with your Linux PC
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://linesi1989.github.io/LeoraOS-Web
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-pyqt5
+	depends = ffmpeg
+	depends = leora-runtime-bin
+	source = https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-mobile-hub_1.0.0_all.deb
+	sha256sums = a2c17517b0daaecfb50dcd2ad8ebb89475601c1dfd5dc440fca352e334941cb0
+
+pkgname = leora-mobile-hub-bin

@@ -1,9 +1,9 @@
 name: leora-tv
 base: core22
 version: '1.0.0'
-summary: Cinema hub with live TV, series resume, Chromecast casting, and offline downlo
+summary: Cinema hub with Xtream Codes support, Chromecast casting, and offline download
 description: |
-  LeoraTV offers a full-bleed cinema interface with live IPTV channels, series progress tracking, native Chromecast/Google TV remote control, and CPU-light offline downloads.
+  LeoraTV offers a full-bleed cinema interface with live IPTV channels, series progress tracking, native Chromecast remote control, and offline downloads.
 grade: stable
 confinement: strict
 

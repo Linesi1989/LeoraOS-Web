@@ -1,0 +1,15 @@
+pkgbase = leora-music-bin
+	pkgdesc = Liquid Glass music player with synced offline lyrics, crossfade, and Cast controls
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://linesi1989.github.io/LeoraOS-Web
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-pyqt5
+	depends = ffmpeg
+	depends = leora-runtime-bin
+	source = https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-music_1.0.0_all.deb
+	sha256sums = 5232d0f92046b21cee9bd811f1daef318eff87e776d5f6985d9eb70255ee1ab7
+
+pkgname = leora-music-bin

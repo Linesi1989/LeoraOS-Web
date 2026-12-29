@@ -1,9 +1,9 @@
 name: leora-shorts-studio
 base: core22
 version: '1.0.0'
-summary: Free local factory for 9:16 Shorts and 16:9 long-form videos with karaoke capt
+summary: Free local factory for animated 9:16 Shorts and 16:9 videos with Whisper karao
 description: |
-  ShortsStudio creates broadcast-loudness vertical Shorts and 16:9 widescreen videos offline using local neural TTS, word-level Whisper karaoke subtitles, editorial cards, and YouTube Data API v3 upload.
+  ShortsStudio creates broadcast-loudness animated Shorts and 16:9 videos offline using local neural TTS, Whisper karaoke subtitles, and procedural BGM.
 grade: stable
 confinement: strict
 

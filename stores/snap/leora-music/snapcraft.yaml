@@ -1,9 +1,9 @@
 name: leora-music
 base: core22
 version: '1.0.0'
-summary: Liquid Glass music player with synced offline .lrc lyrics, crossfade, and live
+summary: Liquid Glass music player with synced offline lyrics, crossfade, and Cast cont
 description: |
-  Leora Music combines local library playback, live radio, offline download queue, cached synced .lrc lyrics, smooth crossfade transitions, and full remote control while casting to Chromecast or Google Nest.
+  LeoraMusic combines local library playback, live radio, offline download queue, synced .lrc lyrics, smooth crossfade, and Chromecast controls.
 grade: stable
 confinement: strict
 

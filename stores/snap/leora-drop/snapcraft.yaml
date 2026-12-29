@@ -1,0 +1,19 @@
+name: leora-drop
+base: core22
+version: '1.0.0'
+summary: Instant AirDrop-style local LAN file transfer between Linux and Android
+description: |
+  LeoraDrop transfers photos, videos, and documents across your local Wi-Fi network with zero cloud uploads.
+grade: stable
+confinement: strict
+
+apps:
+  leora-drop:
+    command: usr/local/bin/leora-drop
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-drop:
+    plugin: dump
+    source: ../../site/downloads/leora-drop_1.0.0_all.deb
+    source-type: deb

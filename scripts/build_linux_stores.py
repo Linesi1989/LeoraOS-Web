@@ -1,126 +1,48 @@
 #!/usr/bin/env python3
-"""Generate Linux store manifests (Flathub/AppStream, AUR PKGBUILD, Snapcraft) for all LeoraOS apps."""
+"""Generate Linux store manifests (Flathub io.github.linesi1989.*, AUR PKGBUILD, Snapcraft) for all 18 apps."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
+import shutil
+import sys
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 STORES = ROOT / "stores"
 MANIFEST_JSON = ROOT / "site" / "downloads" / "manifest.json"
-VERSION = "1.0.0"
-RELEASE_DATE = "2026-12-26"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-STORE_APPS = [
-    {
-        "pkg": "leora-finder",
-        "app_id": "io.leoraos.Finder",
-        "name": "LeoraFinder",
-        "summary": "Liquid Glass file manager with Cover Flow, Miller columns, Quick Look, and always-on-top dialogs",
-        "desc": "LeoraFinder brings a refined Liquid Glass browsing experience to Linux with Miller columns, Cover Flow, instant Quick Look preview, multi-cloud rclone mounting, and Rust-powered disk analysis.",
-        "cat": "System;FileManager;",
-        "cmd": "leora-finder",
-        "keywords": ["files", "finder", "coverflow", "liquid glass", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland", "--filesystem=home"],
-    },
-    {
-        "pkg": "leora-tv",
-        "app_id": "io.leoraos.TV",
-        "name": "LeoraTV",
-        "summary": "Cinema hub with live TV, series resume, Chromecast casting, and offline downloads",
-        "desc": "LeoraTV offers a full-bleed cinema interface with live IPTV channels, series progress tracking, native Chromecast/Google TV remote control, and CPU-light offline downloads.",
-        "cat": "AudioVideo;Video;",
-        "cmd": "leora-tv",
-        "keywords": ["tv", "video", "chromecast", "offline", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland", "--socket=pulseaudio", "--share=network", "--device=dri"],
-    },
-    {
-        "pkg": "leora-music",
-        "app_id": "io.leoraos.Music",
-        "name": "Leora Music",
-        "summary": "Liquid Glass music player with synced offline .lrc lyrics, crossfade, and live Cast remote controls",
-        "desc": "Leora Music combines local library playback, live radio, offline download queue, cached synced .lrc lyrics, smooth crossfade transitions, and full remote control while casting to Chromecast or Google Nest.",
-        "cat": "AudioVideo;Audio;",
-        "cmd": "leora-music",
-        "keywords": ["music", "lyrics", "chromecast", "crossfade", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland", "--socket=pulseaudio", "--share=network", "--filesystem=xdg-music"],
-    },
-    {
-        "pkg": "leora-spotlight",
-        "app_id": "io.leoraos.Spotlight",
-        "name": "Leora Spotlight",
-        "summary": "Multi-monitor quick launcher for apps, files, notes, calculator, and system actions",
-        "desc": "Leora Spotlight opens directly on the screen under your cursor to search applications, local files, calculations, notes, and LeoraOS actions in milliseconds.",
-        "cat": "Utility;",
-        "cmd": "leora-spotlight",
-        "keywords": ["launcher", "spotlight", "search", "productivity", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland", "--filesystem=home:ro"],
-    },
-    {
-        "pkg": "leora-brisadock",
-        "app_id": "io.leoraos.BrisaDock",
-        "name": "BrisaDock",
-        "summary": "Multi-monitor Liquid Glass dock with smooth magnification, folder stacks, and Applications drawer",
-        "desc": "BrisaDock is a floating multi-monitor desktop dock featuring Liquid Glass styling, smooth zoom magnification, interactive folder stacks, and a cursor-aware Applications launcher.",
-        "cat": "System;",
-        "cmd": "brisadock-leora",
-        "keywords": ["dock", "launcher", "panel", "liquid glass", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland"],
-    },
-    {
-        "pkg": "leora-aitana",
-        "app_id": "io.leoraos.Aitana",
-        "name": "Aitana AI",
-        "summary": "Local-first voice assistant with offline Ollama fallback, call interpreter, and Second Brain",
-        "desc": "Aitana AI runs local-first voice and text assistance with circuit-breaker FreeLLM routing, offline Ollama fallback, Cicada live call notes without cloud bots, and semantic Second Brain search.",
-        "cat": "Utility;",
-        "cmd": "leora-aitana",
-        "keywords": ["ai", "voice", "assistant", "ollama", "offline", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland", "--socket=pulseaudio", "--share=network"],
-    },
-    {
-        "pkg": "leora-shorts-studio",
-        "app_id": "io.leoraos.ShortsStudio",
-        "name": "ShortsStudio",
-        "summary": "Free local factory for 9:16 Shorts and 16:9 long-form videos with karaoke captions",
-        "desc": "ShortsStudio creates broadcast-loudness vertical Shorts and 16:9 widescreen videos offline using local neural TTS, word-level Whisper karaoke subtitles, editorial cards, and YouTube Data API v3 upload.",
-        "cat": "AudioVideo;",
-        "cmd": "shorts-studio",
-        "keywords": ["video", "shorts", "youtube", "whisper", "ffmpeg", "leoraos"],
-        "flatpak_perms": ["--share=network", "--filesystem=home"],
-    },
-    {
-        "pkg": "leora-mobile-hub",
-        "app_id": "io.leoraos.MobileHub",
-        "name": "Leora Mobile Ecosystem",
-        "summary": "LAN Continuity bridge connecting Android phones and tablets with LeoraPC",
-        "desc": "Connect Android phones and tablets to your Linux PC over local Wi-Fi with Universal Clipboard, LeoraDrop Express file sharing, Handoff link opening, media remote controls, and Flowers Gate mobile customization.",
-        "cat": "Network;Utility;",
-        "cmd": "leora-mobile-hub",
-        "keywords": ["android", "continuity", "airdrop", "clipboard", "tablet", "leoraos"],
-        "flatpak_perms": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland", "--share=network", "--filesystem=xdg-download"],
-    },
-]
+from store_catalog import (  # noqa: E402
+    GH_USER,
+    GH_USER_LOWER,
+    PAGES_URL,
+    RELEASE_DATE,
+    RELEASES_BASE,
+    STORE_APPS,
+    VERSION,
+)
 
 
 def _write_metainfo(app: dict, out_dir: Path) -> None:
     kw_xml = "\n    ".join(f"<keyword>{escape(k)}</keyword>" for k in app["keywords"])
+    lic = app.get("license", "GPL-3.0-or-later")
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>{app['app_id']}</id>
   <name>{escape(app['name'])}</name>
   <summary>{escape(app['summary'])}</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>GPL-3.0-or-later</project_license>
-  <developer id="io.leoraos">
-    <name>Hollman Leonardo (LeoraOS)</name>
+  <project_license>{lic}</project_license>
+  <developer id="io.github.{GH_USER_LOWER}">
+    <name>Hollman Leonardo Ballen Atencia (LeoraOS)</name>
   </developer>
   <description>
     <p>{escape(app['desc'])}</p>
   </description>
   <launchable type="desktop-id">{app['pkg']}.desktop</launchable>
-  <url type="homepage">https://leoraos.pages.dev</url>
+  <url type="homepage">{PAGES_URL}</url>
+  <url type="vcs-browser">https://github.com/{GH_USER}</url>
   <content_rating type="oars-1.1" />
   <keywords>
     {kw_xml}
@@ -128,7 +50,7 @@ def _write_metainfo(app: dict, out_dir: Path) -> None:
   <releases>
     <release version="{VERSION}" date="{RELEASE_DATE}">
       <description>
-        <p>Initial public release of {escape(app['name'])} from LeoraOS 1 Flowers Gate LTS.</p>
+        <p>Official release v{VERSION} of {escape(app['name'])} (LeoraOS 1 Flowers Gate LTS).</p>
       </description>
     </release>
   </releases>
@@ -155,7 +77,7 @@ modules:
       - install -Dm644 {app['app_id']}.metainfo.xml /app/share/metainfo/{app['app_id']}.metainfo.xml
     sources:
       - type: file
-        url: https://leoraos.pages.dev/downloads/{app['pkg']}_{VERSION}_all.deb
+        url: {RELEASES_BASE}/{app['pkg']}_{VERSION}_all.deb
         sha256: {sha}
       - type: file
         path: {app['app_id']}.metainfo.xml
@@ -163,19 +85,46 @@ modules:
     (out_dir / f"{app['app_id']}.yml").write_text(yml, encoding="utf-8")
 
 
-def _write_aur(app: dict, out_dir: Path, sha: str, rt_sha: str) -> None:
+def _write_srcinfo(out_dir: Path, *, pkgname: str, pkgdesc: str, lic: str, deps: list[str], deb_url: str, sha: str) -> None:
+    dep_lines = "\n".join(f"\tdepends = {d}" for d in deps)
+    srcinfo = f"""pkgbase = {pkgname}
+\tpkgdesc = {pkgdesc}
+\tpkgver = {VERSION}
+\tpkgrel = 1
+\turl = {PAGES_URL}
+\tarch = any
+\tlicense = {lic}
+{dep_lines}
+\tsource = {deb_url}
+\tsha256sums = {sha}
+
+pkgname = {pkgname}
+"""
+    (out_dir / ".SRCINFO").write_text(srcinfo, encoding="utf-8")
+
+
+def _write_aur(app: dict, out_dir: Path, sha: str) -> None:
     needs_rt = app["pkg"] not in ("leora-brisadock", "leora-shorts-studio")
-    deps = "('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')" if needs_rt else "('python' 'ffmpeg')"
-    pkgbuild = f"""# Maintainer: Hollman Leonardo <release@leoraos.org>
+    webkit_apps = {"leora-maps", "leora-chess", "leora-arcade"}
+    if app["pkg"] in webkit_apps:
+        dep_list = ["python", "python-gobject", "webkit2gtk-4.1", "leora-runtime-bin"]
+    elif needs_rt:
+        dep_list = ["python", "python-pyqt5", "ffmpeg", "leora-runtime-bin"]
+    else:
+        dep_list = ["python", "ffmpeg"]
+    deps = "(" + " ".join(f"'{d}'" for d in dep_list) + ")"
+    lic = app.get("license", "GPL-3.0-or-later")
+    deb_url = f"{RELEASES_BASE}/{app['pkg']}_{VERSION}_all.deb"
+    pkgbuild = f"""# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
 pkgname={app['pkg']}-bin
 pkgver={VERSION}
 pkgrel=1
 pkgdesc="{app['summary']}"
 arch=('any')
-url="https://leoraos.pages.dev"
-license=('GPL-3.0-or-later')
+url="{PAGES_URL}"
+license=('{lic}')
 depends={deps}
-source=("https://leoraos.pages.dev/downloads/{app['pkg']}_${{pkgver}}_all.deb")
+source=("{RELEASES_BASE}/{app['pkg']}_${{pkgver}}_all.deb")
 sha256sums=('{sha}')
 
 package() {{
@@ -183,6 +132,7 @@ package() {{
 }}
 """
     (out_dir / "PKGBUILD").write_text(pkgbuild, encoding="utf-8")
+    _write_srcinfo(out_dir, pkgname=f"{app['pkg']}-bin", pkgdesc=app["summary"], lic=lic, deps=dep_list, deb_url=deb_url, sha=sha)
 
 
 def _write_snap(app: dict, out_dir: Path) -> None:
@@ -214,20 +164,27 @@ def main() -> int:
     by_pkg = {p["pkg"]: p["sha256"] for p in data.get("packages", [])}
     rt_sha = by_pkg.get("leora-runtime", "")
 
-    # Also emit AUR PKGBUILD for leora-runtime-bin
+    # Clean stale old-domain manifests (e.g. io.leoraos.*)
+    for sub in ("flathub", "aur", "snap"):
+        p = STORES / sub
+        if p.exists():
+            shutil.rmtree(p)
+        p.mkdir(parents=True, exist_ok=True)
+
+    # AUR leora-runtime-bin
     rt_dir = STORES / "aur" / "leora-runtime-bin"
     rt_dir.mkdir(parents=True, exist_ok=True)
     (rt_dir / "PKGBUILD").write_text(
-        f"""# Maintainer: Hollman Leonardo <release@leoraos.org>
+        f"""# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
 pkgname=leora-runtime-bin
 pkgver={VERSION}
 pkgrel=1
 pkgdesc="Shared Liquid Glass UI runtime, LeoCast, offline download manager, and LeoraFix CLI"
 arch=('any')
-url="https://leoraos.pages.dev"
+url="{PAGES_URL}"
 license=('GPL-3.0-or-later')
 depends=('python' 'python-pyqt5' 'python-pillow' 'ffmpeg')
-source=("https://leoraos.pages.dev/downloads/leora-runtime_${{pkgver}}_all.deb")
+source=("{RELEASES_BASE}/leora-runtime_${{pkgver}}_all.deb")
 sha256sums=('{rt_sha}')
 
 package() {{
@@ -236,9 +193,18 @@ package() {{
 """,
         encoding="utf-8",
     )
+    _write_srcinfo(
+        rt_dir,
+        pkgname="leora-runtime-bin",
+        pkgdesc="Shared Liquid Glass UI runtime, LeoCast, offline download manager, and LeoraFix CLI",
+        lic="GPL-3.0-or-later",
+        deps=["python", "python-pyqt5", "python-pillow", "ffmpeg"],
+        deb_url=f"{RELEASES_BASE}/leora-runtime_{VERSION}_all.deb",
+        sha=rt_sha,
+    )
 
     for app in STORE_APPS:
-        sha = by_pkg.get(app["pkg"], "0" * 64)
+        sha = by_pkg[app["pkg"]]
         fp_dir = STORES / "flathub" / app["app_id"]
         fp_dir.mkdir(parents=True, exist_ok=True)
         _write_metainfo(app, fp_dir)
@@ -246,7 +212,7 @@ package() {{
 
         aur_dir = STORES / "aur" / f"{app['pkg']}-bin"
         aur_dir.mkdir(parents=True, exist_ok=True)
-        _write_aur(app, aur_dir, sha, rt_sha)
+        _write_aur(app, aur_dir, sha)
 
         snap_dir = STORES / "snap" / app["pkg"]
         snap_dir.mkdir(parents=True, exist_ok=True)
@@ -254,31 +220,39 @@ package() {{
 
     guide = STORES / "GUIA-TIENDAS-LINUX.md"
     guide.write_text(
-        """# Guía de Publicación en Tiendas de Linux (Fase 1 · 0 €/mes)
+        f"""# Publicación Unificada en Tiendas de Linux — 19 Paquetes (`github.com/{GH_USER}`)
 
-## 1. Repositorio APT oficial (Ubuntu, Debian, Linux Mint, Pop!_OS)
-Ya se genera automáticamente dentro de `site/apt/` con firma GPG real (`InRelease`, `Release.gpg`, `leoraos-archive-keyring.gpg`).
-Cuando subas `site/` a Cloudflare Pages o GitHub Pages, cualquier usuario podrá instalar tus apps con:
+Todos los paquetes descargan desde **GitHub Releases** (`{RELEASES_BASE}/`) y el repositorio APT vive gratis en **GitHub Pages** (`{PAGES_URL}/apt`).
+
+## 1. GitHub Releases + GitHub Pages (APT oficial — Ubuntu/Debian/Mint/Pop!_OS)
 ```bash
-curl -fsSL https://TU-DOMINIO/apt/setup-leora-apt.sh | sudo bash -s -- https://TU-DOMINIO/apt
-sudo apt install leora-music leora-tv leora-finder leora-spotlight leora-mobile-hub
+GH_TOKEN='TU_TOKEN_GHP' bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh github
+```
+Activa GitHub Pages (`Settings → Pages → Source: GitHub Actions`) en `github.com/{GH_USER}/LeoraOS-Web`.
+Cualquier usuario instalará tus 18 apps con:
+```bash
+curl -fsSL {PAGES_URL}/apt/setup-leora-apt.sh | sudo bash -s -- {PAGES_URL}/apt
+sudo apt install leora-finder leora-music leora-tv leora-maps leora-chess leora-cards
 ```
 
-## 2. Flathub (KDE Discover, GNOME Software, SteamOS, Fedora)
-En `stores/flathub/<app-id>/` tienes cada `.yml` y su `.metainfo.xml` con licencia SPDX y metadatos AppStream.
-1. Haz fork de `https://github.com/flathub/flathub` (rama `new-pr`).
-2. Copia el directorio `stores/flathub/io.leoraos.Music/` (por ejemplo) en tu PR hacia Flathub.
-3. El bot de Flathub compila y publica gratis la ficha en KDE Discover y GNOME Software.
-
-## 3. AUR (Arch Linux, Manjaro, EndeavourOS, CachyOS)
-En `stores/aur/<pkg>-bin/` tienes los `PKGBUILD` listos con SHA-256 reales.
-1. Publica primero `leora-runtime-bin` en `ssh://aur@aur.archlinux.org/leora-runtime-bin.git`.
-2. Después sube cada app (`leora-music-bin`, `leora-finder-bin`, etc.) ejecutando `makepkg --printsrcinfo > .SRCINFO && git push`.
-
-## 4. Snap Store (Ubuntu Software)
-En `stores/snap/<pkg>/snapcraft.yaml` tienes la receta base. Con una cuenta gratuita en `snapcraft.io`:
+## 2. AUR (Arch / Manjaro / CachyOS / EndeavourOS — 19 paquetes en lote)
+1. Crea cuenta gratis en https://aur.archlinux.org/register y pega tu clave `/home/leonardo/.ssh/id_ed25519_leoraos.pub`.
+2. Ejecuta:
 ```bash
-snapcraft && snapcraft upload --release=stable *.snap
+bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh aur
+```
+
+## 3. Snap Store (Ubuntu Software — 18 snaps en lote)
+1. Crea cuenta gratis en https://snapcraft.io y ejecuta `snapcraft login`.
+2. Ejecuta:
+```bash
+bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh snap
+```
+
+## 4. Flathub (KDE Discover / GNOME Software / Fedora / SteamOS — 18 apps `io.github.{GH_USER_LOWER}.*`)
+Los 18 manifiestos usan `io.github.{GH_USER_LOWER}.<App>` para verificación automática y gratuita con tu cuenta de GitHub.
+```bash
+bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh flathub
 ```
 """,
         encoding="utf-8",

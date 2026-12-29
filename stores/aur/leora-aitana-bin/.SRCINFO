@@ -1,0 +1,15 @@
+pkgbase = leora-aitana-bin
+	pkgdesc = Local-first voice assistant with expressive DSP profiles, Ollama fallback, and Second Brain
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://linesi1989.github.io/LeoraOS-Web
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-pyqt5
+	depends = ffmpeg
+	depends = leora-runtime-bin
+	source = https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-aitana_1.0.0_all.deb
+	sha256sums = 8e77e249bc07f7dfbf2c957ba4f81f22ba12cf7476c112c0f13cbe9c78237d60
+
+pkgname = leora-aitana-bin

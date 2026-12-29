@@ -1,0 +1,19 @@
+name: leora-cards
+base: core22
+version: '1.0.0'
+summary: Native 60 FPS solitaire suite with 8 classic card games and custom vector deck
+description: |
+  LeoraCards features Klondike, FreeCell, Spider, Yukon, and Aces Up with crisp vector cards, studio tables, and smooth animations.
+grade: stable
+confinement: strict
+
+apps:
+  leora-cards:
+    command: usr/local/bin/leora-cards
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-cards:
+    plugin: dump
+    source: ../../site/downloads/leora-cards_1.0.0_all.deb
+    source-type: deb

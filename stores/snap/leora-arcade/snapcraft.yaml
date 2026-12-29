@@ -1,0 +1,19 @@
+name: leora-arcade
+base: core22
+version: '1.0.0'
+summary: Distraction-free native Arcade hub for HTML5 and retro web games
+description: |
+  LeoraArcade launches a clean fullscreen-ready gaming hub without browser chrome for Linux desktops.
+grade: stable
+confinement: strict
+
+apps:
+  leora-arcade:
+    command: usr/local/bin/leora-arcade
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-arcade:
+    plugin: dump
+    source: ../../site/downloads/leora-arcade_1.0.0_all.deb
+    source-type: deb

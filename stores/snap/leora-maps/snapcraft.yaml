@@ -1,0 +1,19 @@
+name: leora-maps
+base: core22
+version: '1.0.0'
+summary: 3D globe maps, local POI discovery, smart routes, and Aitana voice bridge
+description: |
+  LeoraMaps combines 3D globe exploration, smart navigation routes, local POI search, and voice-driven route planning with Aitana.
+grade: stable
+confinement: strict
+
+apps:
+  leora-maps:
+    command: usr/local/bin/leora-maps
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-maps:
+    plugin: dump
+    source: ../../site/downloads/leora-maps_1.0.0_all.deb
+    source-type: deb

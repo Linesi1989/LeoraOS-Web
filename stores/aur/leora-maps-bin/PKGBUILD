@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
+pkgname=leora-maps-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="3D globe maps, local POI discovery, smart routes, and Aitana voice bridge"
+arch=('any')
+url="https://linesi1989.github.io/LeoraOS-Web"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-gobject' 'webkit2gtk-4.1' 'leora-runtime-bin')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-maps_${pkgver}_all.deb")
+sha256sums=('f20dc054bd6037099525359918f84778095f77986d261569bc0d2f413717e41b')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

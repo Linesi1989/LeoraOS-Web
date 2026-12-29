@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
+pkgname=leora-deck-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Local Wi-Fi Stream Deck connecting your Android phone to Linux actions and media"
+arch=('any')
+url="https://linesi1989.github.io/LeoraOS-Web"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-deck_${pkgver}_all.deb")
+sha256sums=('54d85b08433c3d6efc81d04441d08a0f7479f5737419a4cb95d68623c766dbbc')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

@@ -1,0 +1,15 @@
+pkgbase = leora-finder-bin
+	pkgdesc = Liquid Glass file manager with Cover Flow, Miller columns, and multi-cloud mounting
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://linesi1989.github.io/LeoraOS-Web
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-pyqt5
+	depends = ffmpeg
+	depends = leora-runtime-bin
+	source = https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-finder_1.0.0_all.deb
+	sha256sums = 42eea2a4d6f3deabb0a42870fa7df0bea1337d552b619855332ea0c20f05e587
+
+pkgname = leora-finder-bin

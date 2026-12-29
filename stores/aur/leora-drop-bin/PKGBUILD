@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
+pkgname=leora-drop-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Instant AirDrop-style local LAN file transfer between Linux and Android"
+arch=('any')
+url="https://linesi1989.github.io/LeoraOS-Web"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-drop_${pkgver}_all.deb")
+sha256sums=('6c36001b6525eb54dde23706e393cd2980f1112ed0e9d87114c511fe363fd337')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

@@ -1,0 +1,15 @@
+pkgbase = leora-spotlight-bin
+	pkgdesc = Multi-monitor quick launcher for apps, files, notes, calculator, and system actions
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://linesi1989.github.io/LeoraOS-Web
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-pyqt5
+	depends = ffmpeg
+	depends = leora-runtime-bin
+	source = https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-spotlight_1.0.0_all.deb
+	sha256sums = c1bbf8f149b96da0928aac627e820f9e62bfe1a48f1cc1db1a15c0c259a86f1f
+
+pkgname = leora-spotlight-bin

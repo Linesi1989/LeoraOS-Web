@@ -1,0 +1,19 @@
+name: leora-libros
+base: core22
+version: '1.0.0'
+summary: Liquid Glass library and reader for eBooks, PDFs, and comics with Cast support
+description: |
+  LeoraLibros organizes and reads your digital books, PDFs, and comics in a distraction-free Liquid Glass interface.
+grade: stable
+confinement: strict
+
+apps:
+  leora-libros:
+    command: usr/local/bin/leora-libros
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-libros:
+    plugin: dump
+    source: ../../site/downloads/leora-libros_1.0.0_all.deb
+    source-type: deb

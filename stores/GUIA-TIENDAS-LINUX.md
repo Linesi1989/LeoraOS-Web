@@ -1,26 +1,34 @@
-# Guía de Publicación en Tiendas de Linux (Fase 1 · 0 €/mes)
+# Publicación Unificada en Tiendas de Linux — 19 Paquetes (`github.com/Linesi1989`)
 
-## 1. Repositorio APT oficial (Ubuntu, Debian, Linux Mint, Pop!_OS)
-Ya se genera automáticamente dentro de `site/apt/` con firma GPG real (`InRelease`, `Release.gpg`, `leoraos-archive-keyring.gpg`).
-Cuando subas `site/` a Cloudflare Pages o GitHub Pages, cualquier usuario podrá instalar tus apps con:
+Todos los paquetes descargan desde **GitHub Releases** (`https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/`) y el repositorio APT vive gratis en **GitHub Pages** (`https://linesi1989.github.io/LeoraOS-Web/apt`).
+
+## 1. GitHub Releases + GitHub Pages (APT oficial — Ubuntu/Debian/Mint/Pop!_OS)
 ```bash
-curl -fsSL https://TU-DOMINIO/apt/setup-leora-apt.sh | sudo bash -s -- https://TU-DOMINIO/apt
-sudo apt install leora-music leora-tv leora-finder leora-spotlight leora-mobile-hub
+GH_TOKEN='TU_TOKEN_GHP' bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh github
+```
+Activa GitHub Pages (`Settings → Pages → Source: GitHub Actions`) en `github.com/Linesi1989/LeoraOS-Web`.
+Cualquier usuario instalará tus 18 apps con:
+```bash
+curl -fsSL https://linesi1989.github.io/LeoraOS-Web/apt/setup-leora-apt.sh | sudo bash -s -- https://linesi1989.github.io/LeoraOS-Web/apt
+sudo apt install leora-finder leora-music leora-tv leora-maps leora-chess leora-cards
 ```
 
-## 2. Flathub (KDE Discover, GNOME Software, SteamOS, Fedora)
-En `stores/flathub/<app-id>/` tienes cada `.yml` y su `.metainfo.xml` con licencia SPDX y metadatos AppStream.
-1. Haz fork de `https://github.com/flathub/flathub` (rama `new-pr`).
-2. Copia el directorio `stores/flathub/io.leoraos.Music/` (por ejemplo) en tu PR hacia Flathub.
-3. El bot de Flathub compila y publica gratis la ficha en KDE Discover y GNOME Software.
-
-## 3. AUR (Arch Linux, Manjaro, EndeavourOS, CachyOS)
-En `stores/aur/<pkg>-bin/` tienes los `PKGBUILD` listos con SHA-256 reales.
-1. Publica primero `leora-runtime-bin` en `ssh://aur@aur.archlinux.org/leora-runtime-bin.git`.
-2. Después sube cada app (`leora-music-bin`, `leora-finder-bin`, etc.) ejecutando `makepkg --printsrcinfo > .SRCINFO && git push`.
-
-## 4. Snap Store (Ubuntu Software)
-En `stores/snap/<pkg>/snapcraft.yaml` tienes la receta base. Con una cuenta gratuita en `snapcraft.io`:
+## 2. AUR (Arch / Manjaro / CachyOS / EndeavourOS — 19 paquetes en lote)
+1. Crea cuenta gratis en https://aur.archlinux.org/register y pega tu clave `/home/leonardo/.ssh/id_ed25519_leoraos.pub`.
+2. Ejecuta:
 ```bash
-snapcraft && snapcraft upload --release=stable *.snap
+bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh aur
+```
+
+## 3. Snap Store (Ubuntu Software — 18 snaps en lote)
+1. Crea cuenta gratis en https://snapcraft.io y ejecuta `snapcraft login`.
+2. Ejecuta:
+```bash
+bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh snap
+```
+
+## 4. Flathub (KDE Discover / GNOME Software / Fedora / SteamOS — 18 apps `io.github.linesi1989.*`)
+Los 18 manifiestos usan `io.github.linesi1989.<App>` para verificación automática y gratuita con tu cuenta de GitHub.
+```bash
+bash /home/leonardo/LeoraOS-Web/scripts/publish_linux_stores.sh flathub
 ```

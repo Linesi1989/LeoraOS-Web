@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com>
+pkgname=leora-audiobooks-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Offline neural audiobook studio and player with chapter navigation"
+arch=('any')
+url="https://linesi1989.github.io/LeoraOS-Web"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
+source=("https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-audiobooks_${pkgver}_all.deb")
+sha256sums=('212670314f59ab3d82adcea8b582e8f4ca45eb45d119fb43411350e64e31ac0f')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

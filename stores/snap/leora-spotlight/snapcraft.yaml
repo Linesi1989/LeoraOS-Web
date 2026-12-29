@@ -3,7 +3,7 @@ base: core22
 version: '1.0.0'
 summary: Multi-monitor quick launcher for apps, files, notes, calculator, and system ac
 description: |
-  Leora Spotlight opens directly on the screen under your cursor to search applications, local files, calculations, notes, and LeoraOS actions in milliseconds.
+  Leora Spotlight opens under your cursor to search applications, local files, math, notes, and LeoraOS actions in milliseconds.
 grade: stable
 confinement: strict
 

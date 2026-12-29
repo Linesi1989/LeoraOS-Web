@@ -1,0 +1,19 @@
+name: leora-audiobooks
+base: core22
+version: '1.0.0'
+summary: Offline neural audiobook studio and player with chapter navigation
+description: |
+  LeoraAudiobooks turns books into natural offline audiobooks with local neural voices, bookmarks, and Cast playback.
+grade: stable
+confinement: strict
+
+apps:
+  leora-audiobooks:
+    command: usr/local/bin/leora-audiobooks
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-audiobooks:
+    plugin: dump
+    source: ../../site/downloads/leora-audiobooks_1.0.0_all.deb
+    source-type: deb

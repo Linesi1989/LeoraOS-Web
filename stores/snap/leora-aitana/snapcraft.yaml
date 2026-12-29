@@ -1,9 +1,9 @@
 name: leora-aitana
 base: core22
 version: '1.0.0'
-summary: Local-first voice assistant with offline Ollama fallback, call interpreter, an
+summary: Local-first voice assistant with expressive DSP profiles, Ollama fallback, and
 description: |
-  Aitana AI runs local-first voice and text assistance with circuit-breaker FreeLLM routing, offline Ollama fallback, Cicada live call notes without cloud bots, and semantic Second Brain search.
+  Aitana AI runs local-first voice and text assistance with FreeLLM cascade routing, offline Ollama fallback, Cicada live call notes, and Second Brain.
 grade: stable
 confinement: strict
 

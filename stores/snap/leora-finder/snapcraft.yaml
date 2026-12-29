@@ -1,9 +1,9 @@
 name: leora-finder
 base: core22
 version: '1.0.0'
-summary: Liquid Glass file manager with Cover Flow, Miller columns, Quick Look, and alw
+summary: Liquid Glass file manager with Cover Flow, Miller columns, and multi-cloud mou
 description: |
-  LeoraFinder brings a refined Liquid Glass browsing experience to Linux with Miller columns, Cover Flow, instant Quick Look preview, multi-cloud rclone mounting, and Rust-powered disk analysis.
+  LeoraFinder brings a refined Liquid Glass browsing experience to Linux with Miller columns, Cover Flow, Quick Look, and multi-cloud integration.
 grade: stable
 confinement: strict
 
