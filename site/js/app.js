@@ -61,18 +61,23 @@
     });
   }
 
+  const RELEASES_BASE = "https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate";
+
   function openAppModal(app) {
     const modal = $("#app-modal");
     const meta = pkgManifest[app.pkg] || {
       filename: `${app.pkg}_1.0.0_all.deb`,
       url: `downloads/${app.pkg}_1.0.0_all.deb`,
+      github_release_url: `${RELEASES_BASE}/${app.pkg}_1.0.0_all.deb`,
       size_kb: "—",
       sha256: "Ver downloads/SHA256SUMS.txt",
     };
     const isRuntime = app.pkg === "leora-runtime";
     const cmd = isRuntime
-      ? `sudo apt install ./${meta.filename}`
-      : `sudo apt install ./leora-runtime_1.0.0_all.deb ./${meta.filename}`;
+      ? `sudo apt update && sudo apt install -y leora-runtime`
+      : `sudo apt update && sudo apt install -y ${app.pkg}`;
+    const dlUrl = meta.github_release_url || `${RELEASES_BASE}/${meta.filename}`;
+    const rtUrl = (pkgManifest["leora-runtime"] && pkgManifest["leora-runtime"].github_release_url) || `${RELEASES_BASE}/leora-runtime_1.0.0_all.deb`;
 
     $("#m-icon").src = app.icon;
     $("#m-title").textContent = app.name;
@@ -81,9 +86,10 @@
     $("#m-bullets").innerHTML = app.highlights.map((h) => `<li>${h}</li>`).join("");
     $("#m-cmd").textContent = cmd;
     $("#m-sha").textContent = `SHA-256: ${meta.sha256}`;
-    $("#m-dl").href = meta.url;
+    $("#m-dl").href = dlUrl;
     $("#m-dl").setAttribute("download", meta.filename);
     const rtBtn = $("#m-dl-rt");
+    rtBtn.href = rtUrl;
     rtBtn.style.display = isRuntime ? "none" : "inline-flex";
 
     const cpBtn = $("#m-copy");
@@ -183,6 +189,13 @@
       if (e.target.id === "app-modal") $("#app-modal").classList.remove("open");
     });
     $("#iso-copy-sha").addEventListener("click", (e) => copyText(releaseCfg.iso_sha256, e.currentTarget));
+    const aptCopy = $("#apt-copy-btn");
+    if (aptCopy) {
+      aptCopy.addEventListener("click", (e) => {
+        const txt = ($("#apt-cmd") && $("#apt-cmd").textContent) || "";
+        copyText(txt, e.currentTarget);
+      });
+    }
 
     applyI18n();
     renderProfile("standard");

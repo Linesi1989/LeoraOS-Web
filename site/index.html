@@ -19,10 +19,11 @@
       </a>
       <nav class="nav-links">
         <a href="#ecosistema" data-i18n="nav_eco">Ecosistema</a>
-        <a href="#apps" data-i18n="nav_apps">Apps Nativas</a>
+        <a href="#apps" data-i18n="nav_apps">19 Apps .deb</a>
         <a href="#movil">Android &amp; Tablet</a>
         <a href="#hardware" data-i18n="nav_hw">Hardware</a>
         <a href="#iso" data-i18n="nav_iso">Descargar ISO</a>
+        <a href="https://github.com/Linesi1989" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
         <button class="lang-pill active" data-lang="es">ES</button>
@@ -48,7 +49,7 @@
         <div class="hero-metrics">
           <div class="metric-cell"><strong data-i18n="m1_v">0 €/mes</strong><span data-i18n="m1_l">100% libre y local</span></div>
           <div class="metric-cell"><strong data-i18n="m2_v">ES · VA · EN</strong><span data-i18n="m2_l">Trilingüe nativo</span></div>
-          <div class="metric-cell"><strong data-i18n="m3_v">8+ .deb</strong><span data-i18n="m3_l">Apps independientes</span></div>
+          <div class="metric-cell"><strong data-i18n="m3_v">19 .deb</strong><span data-i18n="m3_l">Repo APT + GitHub Releases</span></div>
           <div class="metric-cell"><strong data-i18n="m4_v">4 Perfiles</strong><span data-i18n="m4_l">Adaptado a tu PC</span></div>
         </div>
       </div>
@@ -92,26 +93,28 @@
           <p data-i18n="apps_sub">Instala el sistema completo o descarga solo las aplicaciones que quieras en cualquier Ubuntu, Debian o Linux Mint.</p>
         </div>
         <div class="filter-bar">
-          <button class="filter-pill active" data-cat="all" data-i18n="all">Todas</button>
+          <button class="filter-pill active" data-cat="all" data-i18n="all">Todas (19)</button>
           <button class="filter-pill" data-cat="sys" data-i18n="sys">Sistema e IA</button>
           <button class="filter-pill" data-cat="prod" data-i18n="prod">Productividad</button>
           <button class="filter-pill" data-cat="media" data-i18n="media">Multimedia</button>
           <button class="filter-pill" data-cat="creators" data-i18n="creators">Creadores</button>
+          <button class="filter-pill" data-cat="games" data-i18n="games">Juegos</button>
         </div>
         <div class="apps-grid" id="apps-grid"></div>
 
         <div class="iso-box" style="margin-top:26px;padding:24px 28px;">
           <div class="iso-grid">
             <div>
-              <span class="bento-tag">Repositorio Oficial APT · Ubuntu / Debian / Mint</span>
-              <h3 style="margin:0 0 6px;font-size:1.35rem;">Instala y actualiza con <code>apt</code></h3>
-              <p style="margin:0 0 12px;color:var(--muted);font-size:0.92rem;">Repositorio firmado con llave GPG oficial de LeoraOS. Ideal para mantener todas las LeoraApps actualizadas automáticamente.</p>
-              <div class="code-box" id="apt-cmd">curl -fsSL https://leoraos.pages.dev/apt/setup-leora-apt.sh | sudo bash -s -- https://leoraos.pages.dev/apt</div>
+              <span class="bento-tag">Repositorio Oficial APT · Ubuntu / Debian / Mint / Pop!_OS</span>
+              <h3 style="margin:0 0 6px;font-size:1.35rem;">Instala y actualiza las 18 apps con <code>apt</code></h3>
+              <p style="margin:0 0 12px;color:var(--muted);font-size:0.92rem;">Repositorio firmado con llave GPG oficial de LeoraOS alojado en GitHub Pages + descargas directas desde GitHub Releases, con recetas listas para Flathub, AUR y Snap.</p>
+              <div class="code-box" id="apt-cmd">curl -fsSL https://linesi1989.github.io/LeoraOS-Web/apt/setup-leora-apt.sh | sudo bash -s -- https://linesi1989.github.io/LeoraOS-Web/apt</div>
             </div>
-            <div class="modal-actions" style="margin-top:0;justify-content:flex-end;">
-              <a class="btn btn-primary btn-sm" href="apt/setup-leora-apt.sh" download>⬇ Script APT</a>
+            <div class="modal-actions" style="margin-top:0;justify-content:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="apt-copy-btn">📋 Copiar APT</button>
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/tag/v1.0.0-flowers-gate" target="_blank" rel="noopener">📦 19 .deb (Releases)</a>
               <a class="btn btn-glass btn-sm" href="apt/leoraos-archive-keyring.gpg" download>🔑 Llave GPG</a>
-              <a class="btn btn-glass btn-sm" href="downloads/install-leora-app.sh" download>⚡ Instalador 1-App</a>
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/tree/main/stores" target="_blank" rel="noopener">🐧 Flathub / AUR / Snap</a>
             </div>
           </div>
         </div>
@@ -134,7 +137,7 @@
                 <a class="btn btn-primary" href="downloads/LeoraIOS-Android.apk" download>Descargar LeoraIOS 27 Pro (.apk)</a>
                 <a class="btn btn-glass btn-sm" href="mobile/index.html#apps">Ver los 14 APKs + LocalSend</a>
                 <a class="btn btn-glass btn-sm" href="downloads/LeoraRagnarok-Android.apk" download>Ragnarök 3D (.apk)</a>
-                <a class="btn btn-glass btn-sm" href="downloads/leora-mobile-hub_1.0.0_all.deb" download>Puente PC (.deb)</a>
+                <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-mobile-hub_1.0.0_all.deb" download>Puente PC (.deb)</a>
               </div>
             </div>
             <div>
@@ -226,7 +229,7 @@
       <p id="m-sha" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);word-break:break-all;margin:10px 0 0;"></p>
       <div class="modal-actions">
         <a class="btn btn-primary btn-sm" id="m-dl" href="#" download data-i18n="dl_deb">Descargar .deb</a>
-        <a class="btn btn-glass btn-sm" id="m-dl-rt" href="downloads/leora-runtime_1.0.0_all.deb" download data-i18n="dl_runtime">Descargar Runtime base</a>
+        <a class="btn btn-glass btn-sm" id="m-dl-rt" href="https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-runtime_1.0.0_all.deb" download data-i18n="dl_runtime">Descargar Runtime base</a>
         <button class="btn btn-glass btn-sm" id="m-copy" data-i18n="copy_cmd">Copiar comando</button>
       </div>
     </div>

@@ -2,11 +2,13 @@
   "os_name": "LeoraOS 1 Flowers Gate",
   "version": "1.0.0-LTS",
   "arch": "amd64 (x86_64)",
-  "iso_filename": "LeoOS-1-Flowers-Gate-LTS-amd64.iso",
-  "iso_size_label": "~3.8 GB (estimado)",
-  "iso_sha256": "Pega aquí el SHA256 generado por finalize-iso-release.sh",
+  "iso_filename": "LeoraOS-1-Flowers-Gate-LTS-amd64.iso",
+  "iso_size_label": "8.84 GB (zstd)",
+  "iso_sha256": "Ver SHA256SUMS en Google Drive / MYFILES",
   "iso_google_drive_url": "https://drive.google.com/drive/my-drive",
   "iso_ready": false,
-  "github_repo_url": "",
-  "updated_at": "2026-12-26"
+  "github_repo_url": "https://github.com/Linesi1989/LeoraOS",
+  "github_releases_url": "https://github.com/Linesi1989/LeoraOS-Web/releases/tag/v1.0.0-flowers-gate",
+  "apt_repo_url": "https://linesi1989.github.io/LeoraOS-Web/apt",
+  "updated_at": "2026-12-29"
 }
