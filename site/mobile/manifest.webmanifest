@@ -1,0 +1,19 @@
+{
+  "name": "LeoraOS Companion · Ecosistema Android",
+  "short_name": "LeoraOS",
+  "description": "Convierte tu móvil o tablet Android en un ecosistema LeoraOS: Continuidad, LeoraDrop, Mando Multimedia y Personalización Flowers Gate.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070c",
+  "theme_color": "#0a84ff",
+  "icons": [
+    {
+      "src": "../assets/icons/leora-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

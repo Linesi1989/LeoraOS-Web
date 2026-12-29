@@ -1,0 +1,25 @@
+app-id: io.leoraos.Music
+runtime: org.kde.Platform
+runtime-version: '5.15-23.08'
+sdk: org.kde.Sdk
+command: leora-music
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --filesystem=xdg-music
+modules:
+  - name: leora-music
+    buildsystem: simple
+    build-commands:
+      - ar x leora-music_1.0.0_all.deb
+      - tar -xf data.tar.* -C /app --strip-components=1
+      - install -Dm644 io.leoraos.Music.metainfo.xml /app/share/metainfo/io.leoraos.Music.metainfo.xml
+    sources:
+      - type: file
+        url: https://leoraos.pages.dev/downloads/leora-music_1.0.0_all.deb
+        sha256: 76d7d9fde686ce11df02742011f4fb20933c521c53fc54987349a12f1d37d733
+      - type: file
+        path: io.leoraos.Music.metainfo.xml

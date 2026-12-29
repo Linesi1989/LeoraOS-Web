@@ -1,0 +1,19 @@
+name: leora-brisadock
+base: core22
+version: '1.0.0'
+summary: Multi-monitor Liquid Glass dock with smooth magnification, folder stacks, and 
+description: |
+  BrisaDock is a floating multi-monitor desktop dock featuring Liquid Glass styling, smooth zoom magnification, interactive folder stacks, and a cursor-aware Applications launcher.
+grade: stable
+confinement: strict
+
+apps:
+  leora-brisadock:
+    command: usr/local/bin/brisadock-leora
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-brisadock:
+    plugin: dump
+    source: ../../site/downloads/leora-brisadock_1.0.0_all.deb
+    source-type: deb

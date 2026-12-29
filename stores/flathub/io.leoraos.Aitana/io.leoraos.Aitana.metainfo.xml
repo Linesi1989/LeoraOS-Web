@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.leoraos.Aitana</id>
+  <name>Aitana AI</name>
+  <summary>Local-first voice assistant with offline Ollama fallback, call interpreter, and Second Brain</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.leoraos">
+    <name>Hollman Leonardo (LeoraOS)</name>
+  </developer>
+  <description>
+    <p>Aitana AI runs local-first voice and text assistance with circuit-breaker FreeLLM routing, offline Ollama fallback, Cicada live call notes without cloud bots, and semantic Second Brain search.</p>
+  </description>
+  <launchable type="desktop-id">leora-aitana.desktop</launchable>
+  <url type="homepage">https://leoraos.pages.dev</url>
+  <content_rating type="oars-1.1" />
+  <keywords>
+    <keyword>ai</keyword>
+    <keyword>voice</keyword>
+    <keyword>assistant</keyword>
+    <keyword>ollama</keyword>
+    <keyword>offline</keyword>
+    <keyword>leoraos</keyword>
+  </keywords>
+  <releases>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>Initial public release of Aitana AI from LeoraOS 1 Flowers Gate LTS.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a84ff">
+  <title>LeoraOS Companion · Móvil y Tablet Android</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/leora-logo.svg">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../assets/icons/leora-logo.svg" alt="LeoraOS">
+      <span>LeoraOS Companion</span>
+    </div>
+    <div class="row">
+      <button class="btn" id="btn-theme" title="Cambiar tema Día / Noche" style="padding:6px 10px;font-size:13px;">☀</button>
+      <button class="btn btn-primary" id="btn-install-pwa" style="padding:7px 12px;font-size:12px;">+ Instalar App</button>
+      <span class="status-chip" id="pc-chip">Sin emparejar</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- TAB 1: CONTINUIDAD & MANDO -->
+    <section class="tab-panel active" id="tab-eco">
+      <div class="grid">
+        <article class="card">
+          <h2>🎵 Mando LeoraMusic & LeoraTV</h2>
+          <p>Controla reproducción y volumen de tu LeoraPC desde el móvil o la tablet por Wi-Fi.</p>
+          <div class="media-pad">
+            <button class="btn" data-media="prev">|‹ Ant</button>
+            <button class="btn btn-rose" data-media="playpause">▶ / ❚❚</button>
+            <button class="btn" data-media="next">Sig ›|</button>
+            <button class="btn" data-media="vol_down">🔉 -5%</button>
+            <button class="btn" data-media="mute">🔇 Mute</button>
+            <button class="btn" data-media="vol_up">🔊 +5%</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>📤 LeoraDrop Express (Sin cables)</h2>
+          <p>Envía fotos, vídeos o documentos directo a <code>~/Descargas/LeoraDrop</code> en tu LeoraPC.</p>
+          <label class="btn btn-primary btn-full" for="drop-file">Elegir foto o archivo para enviar al PC</label>
+          <input id="drop-file" type="file" style="display:none;">
+          <p id="pc-info" style="margin-top:10px;font-size:12px;">Escanea el QR desde <strong>Leora Ecosistema Móvil</strong> en tu PC para emparejar en 1 segundo.</p>
+        </article>
+
+        <article class="card">
+          <h2>📋 Portapapeles Universal</h2>
+          <p>Copia en tu móvil/tablet y pega al instante en tu LeoraPC (o al revés), al estilo Continuidad.</p>
+          <textarea id="clip-box" rows="3" placeholder="Pega aquí texto o notas para compartir con tu PC…"></textarea>
+          <div class="row">
+            <button class="btn btn-primary" id="btn-clip-push">Enviar al PC ↑</button>
+            <button class="btn" id="btn-clip-pull">Traer del PC ↓</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>🌐 Handoff · Continuar en el PC</h2>
+          <p>Pega cualquier enlace que estés leyendo en tu móvil o tablet para abrirlo al instante en tu LeoraPC.</p>
+          <input id="handoff-url" type="url" placeholder="https://...">
+          <button class="btn btn-primary btn-full" id="btn-handoff">Abrir enlace en mi LeoraPC →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERSONALIZACION FLOWERS GATE -->
+    <section class="tab-panel" id="tab-theme">
+      <div class="grid">
+        <article class="card span-2">
+          <h2>🌸 Personalización Flowers Gate (Móvil & Tablet)</h2>
+          <p>Convierte tu Android o Tablet en una extensión visual de LeoraOS 1 Flowers Gate: fondos Día/Noche oficiales, pack de 18 iconos vectoriales y guía rápida.</p>
+          <div class="row" style="margin-bottom:14px;">
+            <a class="btn btn-primary" href="packs/LeoraOS-Mobile-Pack.zip" download>⬇ Descargar Pack Completo (Iconos + Fondos .zip)</a>
+          </div>
+          <div class="wp-grid">
+            <div class="wp-item">
+              <img src="packs/wallpaper-night-phone.jpg" alt="Flowers Gate Noche Móvil">
+              <div class="wp-meta"><span>Flowers Gate Noche (Móvil)</span><a class="btn" href="packs/wallpaper-night-phone.jpg" download>Guardar</a></div>
+            </div>
+            <div class="wp-item">
+              <img src="packs/wallpaper-day-phone.jpg" alt="Flowers Gate Día Móvil">
+              <div class="wp-meta"><span>Flowers Gate Día (Móvil)</span><a class="btn" href="packs/wallpaper-day-phone.jpg" download>Guardar</a></div>
+            </div>
+            <div class="wp-item">
+              <img src="packs/wallpaper-night-tablet.jpg" alt="Flowers Gate Noche Tablet">
+              <div class="wp-meta"><span>Flowers Gate Noche (Tablet)</span><a class="btn" href="packs/wallpaper-night-tablet.jpg" download>Guardar</a></div>
+            </div>
+            <div class="wp-item">
+              <img src="packs/wallpaper-day-tablet.jpg" alt="Flowers Gate Día Tablet">
+              <div class="wp-meta"><span>Flowers Gate Día (Tablet)</span><a class="btn" href="packs/wallpaper-day-tablet.jpg" download>Guardar</a></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-2">
+          <h2>✨ Aplicar el look LeoraOS en Android en 2 minutos</h2>
+          <p><strong>1.</strong> Descarga tu fondo Día o Noche y aplícalo en pantalla de inicio y bloqueo.<br>
+             <strong>2.</strong> Descarga <code>LeoraOS-Mobile-Pack.zip</code> y descomprímelo en tu carpeta de Descargas.<br>
+             <strong>3.</strong> En <strong>Samsung (Good Lock → Theme Park)</strong>, <strong>Lawnchair</strong> o <strong>Nova Launcher</strong>, asigna los iconos PNG de LeoraOS y activa el dock translúcido.<br>
+             <strong>4.</strong> Toca <strong>+ Instalar App</strong> arriba para fijar <strong>LeoraOS Companion</strong> en tu pantalla principal como app nativa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: CENTRO DE APPS ANDROID DEL ECOSISTEMA -->
+    <section class="tab-panel" id="tab-apps">
+      <div class="card">
+        <h2>Suite Completa LeoraIOS 27 Pro (14 APKs + LocalSend)</h2>
+        <p>Instala el paquete maestro LeoraIOS o descarga individualmente cada aplicación Android firmada (v1+v2+v3).</p>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/leora-logo.svg" alt="LeoraIOS 27 Pro">
+          <div class="pkg-info">
+            <strong>LeoraIOS 27 Pro · Launcher + Suite Completa (v27.5.1)</strong>
+            <span>Launcher Liquid Glass con Drag &amp; Drop, Carpetas, Widgets S/M/L/XXL, Centro de Control modular, Dynamic Island Timer, Fondos HSV e instalador de las 13 apps.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraIOS-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/aitana.svg" alt="Aitana AI">
+          <div class="pkg-info">
+            <strong>Aitana Voz Viva · Asistente IA Autónomo (v2.2.0)</strong>
+            <span>Reemplazo autónomo de Gemini/Siri en Android con micrófono inline, modo Voz Viva continuo, acciones del teléfono, clima y respuestas IA resilientes.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/Aitana-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/localsend.svg" alt="LocalSend">
+          <div class="pkg-info">
+            <strong>LocalSend Oficial (AirDrop Multiplataforma)</strong>
+            <span>App oficial recomendada para envío instantáneo sin cables de archivos, fotos y vídeos entre Android y tu LeoraPC por Wi-Fi local.</span>
+          </div>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=org.localsend.localsend_app" target="_blank" rel="noopener">Play Store</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/ragnarok.svg" alt="Ragnarök de Leora">
+          <div class="pkg-info">
+            <strong>Ragnarök de Leora · Cartas 3D Mitológicas (v6.4.0)</strong>
+            <span>Duelos 3D WebGL, Fusión en Mano, 229 cartas originales, cinemáticas de invocación, modo Historia (18 capítulos) y Copa del Ragnarök.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraRagnarok-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/chess.svg" alt="LeoraChess 3D">
+          <div class="pkg-info">
+            <strong>LeoraChess 3D · 6 Universos Coleccionables (v3.2.4)</strong>
+            <span>Ajedrez 3D animado con IA táctica, modo Puzzles offline, 6 mundos 3D y pausa automática en segundo plano.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraChess-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/cards.svg" alt="LeoraCards">
+          <div class="pkg-info">
+            <strong>LeoraCards · Solitario Reyes de València (v2.1.1)</strong>
+            <span>Solitario horizontal con baraja ilustrada de València, música y pausa automática al minimizar.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraCards-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/arcade.svg" alt="LeoraArcade">
+          <div class="pkg-info">
+            <strong>LeoraArcade · Consolas Retro y Nube (v1.1.0)</strong>
+            <span>Centro arcade táctil optimizado para móvil y tablet Android.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraArcade-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/audiobooks.svg" alt="LeoraAudiobooks">
+          <div class="pkg-info">
+            <strong>LeoraAudiobooks · Biblioteca 1,081 Libros + Multi-Voz (v1.6.0)</strong>
+            <span>Catálogo integrado de 1,081 libros EPUB/PDF con reparto dramático multi-voz (Google TTS + perfiles de estudio), 12 ambientes y 12 SFX.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraAudiobooks-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/libros.svg" alt="LeoraLibros">
+          <div class="pkg-info">
+            <strong>LeoraLibros · Apple Books + 1,081 Libros (v2.0.0)</strong>
+            <span>Lector EPUB/PDF/TXT estilo Apple Books con Biblioteca Integrada de 1,081 libros, búsqueda A–Z y lectura por voz.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraLibros-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/historias.svg" alt="Leora Historias">
+          <div class="pkg-info">
+            <strong>Leora Historias · Crónicas GPS y Selector de Voces (v1.3.1)</strong>
+            <span>Descubre y narra la historia y leyendas nocturnas de cada calle con GPS real, selector de voz/tono/velocidad y parada limpia al cerrar.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraHistorias-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/maps.svg" alt="LeoraMaps">
+          <div class="pkg-info">
+            <strong>LeoraMaps · Mapas Liquid Glass sin API Key (v2.0.1)</strong>
+            <span>Mapas gratuitos (Esri + OSM), búsqueda Photon, rutas reales y navegación GPS por voz sin depender de Google Maps.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraMaps-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/tv.svg" alt="LeoraTV">
+          <div class="pkg-info">
+            <strong>LeoraTV · Cine, Series y Chromecast (v2.2.0)</strong>
+            <span>Cine, series, TV en vivo, selector de idioma y transmisión directa a Chromecast / Smart TV.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraTV-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/music.svg" alt="Leora Música">
+          <div class="pkg-info">
+            <strong>Leora Música · Estilo Apple Music Liquid Glass (v1.3.0)</strong>
+            <span>Streaming HD, letras sincronizadas, fondo dinámico por carátula, ecualizador y descargas offline.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraMusic-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/notes.svg" alt="LeoraNotas">
+          <div class="pkg-info">
+            <strong>LeoraNotas · Notas Rápidas y Voz M4A (v1.0.0)</strong>
+            <span>Notas instantáneas, grabadora de voz M4A y recordatorios locales.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraNotas-Android.apk" download>APK</a>
+        </div>
+
+        <div class="pkg-row">
+          <img src="../assets/icons/deck.svg" alt="LeoraDeck">
+          <div class="pkg-info">
+            <strong>LeoraDeck · Stream Deck Inalámbrico para LeoraPC (v2.2.0)</strong>
+            <span>Consola táctil horizontal para controlar macros, escenas y aprobaciones de Aitana en tu PC.</span>
+          </div>
+          <a class="btn btn-primary" href="../downloads/LeoraDeck-Android.apk" download>APK</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EMPAREJAMIENTO -->
+    <section class="tab-panel" id="tab-pair">
+      <div class="card">
+        <h2>🔗 Emparejar con tu LeoraPC</h2>
+        <p>En tu PC abre <strong>Leora Ecosistema Móvil</strong> (<code>leora-mobile-hub</code>) y escanea el QR, o introduce la IP y el PIN de 4 dígitos:</p>
+        <input id="inp-pc" type="url" placeholder="http://192.168.1.50:8770">
+        <input id="inp-token" type="text" placeholder="PIN de 4 dígitos o token del QR">
+        <div class="row">
+          <button class="btn btn-primary" id="btn-save-pc">Guardar y conectar</button>
+          <a class="btn" href="../index.html">← Volver a la web LeoraOS</a>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 5: PHONEBOX GUARDIAN & PORTERO AITANA -->
+    <section class="tab-panel" id="tab-phonebox">
+      <div class="grid">
+        <article class="card span-2">
+          <h2>🛡 Portero NOCA · Permisos de Aitana</h2>
+          <p>Aprovecha un móvil Android viejo enchufado al PC como guardián físico: aprueba o rechaza acciones riesgosas con un toque.</p>
+          <div id="pb-approvals"><p class="pb-ok">Conectando con Aitana en tu LeoraPC…</p></div>
+        </article>
+
+        <article class="card">
+          <h2>🩺 Monitor Vivo · LeoraPC & Aitana</h2>
+          <div class="pb-metrics" id="pb-metrics">
+            <div class="pb-stat"><span>Aitana</span><strong>…</strong></div>
+            <div class="pb-stat"><span>CPU</span><strong>-- °C</strong></div>
+            <div class="pb-stat"><span>RAM</span><strong>--%</strong></div>
+            <div class="pb-stat"><span>Carga</span><strong>--</strong></div>
+          </div>
+          <div id="pb-hung" style="margin-top:10px;"><p class="pb-ok">Vigilando procesos…</p></div>
+        </article>
+
+        <article class="card">
+          <h2>⚡ Escenas 1-Toque & Reloj Nocturno</h2>
+          <p>Dispara escenas completas del SO o activa el modo reloj de mesa OLED.</p>
+          <div class="media-pad">
+            <button class="btn" data-scene="cine">🎬 Cine</button>
+            <button class="btn" data-scene="trabajo">💼 Trabajo</button>
+            <button class="btn" data-scene="noche">🌙 Noche</button>
+            <button class="btn" data-scene="juego">⚔️ Juego</button>
+            <button class="btn" data-scene="diagnostico">🩺 Salud</button>
+            <button class="btn btn-rose" data-scene="reparar">🔧 Reparar</button>
+          </div>
+          <button class="btn btn-primary btn-full" id="btn-night-clock" style="margin-top:10px;">🕒 Activar Modo Reloj de Mesa (OLED)</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="pb-clock-overlay" id="pb-clock-overlay">
+    <div class="pb-clock-time" id="pb-clock-time">00:00</div>
+    <div class="pb-clock-date" id="pb-clock-date">LeoraOS PhoneBox</div>
+    <div class="pb-clock-alert" id="pb-clock-alert">Aitana vigilando tu LeoraPC</div>
+    <button class="btn" id="btn-exit-clock" style="margin-top:26px;">Salir del Reloj</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="eco"><span class="ico">✨</span>Mando</button>
+    <button class="nav-btn" data-tab="phonebox"><span class="ico">🛡</span>PhoneBox</button>
+    <button class="nav-btn" data-tab="theme"><span class="ico">🎨</span>Estilo</button>
+    <button class="nav-btn" data-tab="apps"><span class="ico">📦</span>Apps</button>
+    <button class="nav-btn" data-tab="pair"><span class="ico">🔗</span>PC</button>
+  </nav>
+
+  <script src="mobile.js"></script>
+  <script src="phonebox.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+app-id: io.leoraos.TV
+runtime: org.kde.Platform
+runtime-version: '5.15-23.08'
+sdk: org.kde.Sdk
+command: leora-tv
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+modules:
+  - name: leora-tv
+    buildsystem: simple
+    build-commands:
+      - ar x leora-tv_1.0.0_all.deb
+      - tar -xf data.tar.* -C /app --strip-components=1
+      - install -Dm644 io.leoraos.TV.metainfo.xml /app/share/metainfo/io.leoraos.TV.metainfo.xml
+    sources:
+      - type: file
+        url: https://leoraos.pages.dev/downloads/leora-tv_1.0.0_all.deb
+        sha256: 04a4c5c5d3530aee474416c303f080661f7b571d5cff4b7a6085a1ef9bbb96b5
+      - type: file
+        path: io.leoraos.TV.metainfo.xml

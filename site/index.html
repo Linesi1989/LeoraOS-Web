@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeoraOS 1 Flowers Gate — Sistema Operativo & Apps Nativas</title>
+  <meta name="description" content="Descarga LeoraOS 1 Flowers Gate (ISO oficial en Google Drive) o instala individualmente sus apps nativas Liquid Glass y Aitana AI en Linux.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/leora-logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icons/leora-logo.svg" alt="LeoraOS">
+        <span>LeoraOS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ecosistema" data-i18n="nav_eco">Ecosistema</a>
+        <a href="#apps" data-i18n="nav_apps">Apps Nativas</a>
+        <a href="#movil">Android &amp; Tablet</a>
+        <a href="#hardware" data-i18n="nav_hw">Hardware</a>
+        <a href="#iso" data-i18n="nav_iso">Descargar ISO</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="lang-pill active" data-lang="es">ES</button>
+        <button class="lang-pill" data-lang="va">VA</button>
+        <button class="lang-pill" data-lang="en">EN</button>
+        <button class="theme-btn" id="theme-toggle" title="Cambiar tema Día / Noche">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow" data-i18n="eyebrow">LeoraOS 1 · Flowers Gate LTS</div>
+        <h1 data-i18n="hero_title">Tu ordenador, reinventado con inteligencia local.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Diseño Liquid Glass, núcleo acelerado en Rust, asistente Aitana sin depender de la nube y un ecosistema completo de apps nativas instalables juntas en la ISO o por separado.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-iso-btn" href="#iso" data-i18n="cta_iso">Descargar ISO en Google Drive</a>
+          <a class="btn btn-glass" href="#apps" data-i18n="cta_apps">Descargar Apps sueltas (.deb)</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-cell"><strong data-i18n="m1_v">0 €/mes</strong><span data-i18n="m1_l">100% libre y local</span></div>
+          <div class="metric-cell"><strong data-i18n="m2_v">ES · VA · EN</strong><span data-i18n="m2_l">Trilingüe nativo</span></div>
+          <div class="metric-cell"><strong data-i18n="m3_v">8+ .deb</strong><span data-i18n="m3_l">Apps independientes</span></div>
+          <div class="metric-cell"><strong data-i18n="m4_v">4 Perfiles</strong><span data-i18n="m4_l">Adaptado a tu PC</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosistema">
+      <div class="container">
+        <div class="section-hdr">
+          <h2 data-i18n="eco_title">Diseñado como una sola obra.</h2>
+          <p data-i18n="eco_sub">Cada capa de LeoraOS trabaja en armonía: fluidez visual, IA privada y estabilidad térmica.</p>
+        </div>
+        <div class="bento">
+          <div class="bento-card bento-wide bento-ai">
+            <span class="bento-tag">Aitana AI + Leora Intelligence</span>
+            <h3>Voz, visión de pantalla e intérprete sin bots.</h3>
+            <p>Aitana escucha solo tu voz (Voice ID), traduce llamadas en directo con Cicada local, gestiona tu Segundo Cerebro y conmuta automáticamente a Ollama si no tienes Wi-Fi.</p>
+          </div>
+          <div class="bento-card bento-narrow">
+            <span class="bento-tag">Liquid Glass 27</span>
+            <h3>Estética Día y Noche real.</h3>
+            <p>BrisaDock, Spotlight y Aplicaciones siguen tu cursor en varios monitores, con desenfoque nativo de KDE y alertas siempre en primer plano.</p>
+          </div>
+          <div class="bento-card bento-half">
+            <span class="bento-tag">Núcleo Rust + LeoraFix</span>
+            <h3>Rápido, frío y reparable en 1 clic.</h3>
+            <p>Análisis de espacio y duplicados en milisegundos, audio PipeWire sin chasquidos y diagnóstico transparente 1-clic con <code>leora-ctl fix</code>.</p>
+          </div>
+          <div class="bento-card bento-half">
+            <span class="bento-tag">Valencià · Español · English</span>
+            <h3>Trilingüe y modular desde el arranque.</h3>
+            <p>Instala la suite CraftSuite a la carta (Ofimática o Creatividad) y guarda tus modelos de IA en una partición dedicada <strong>IA Local</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-hdr">
+          <h2 data-i18n="apps_title">Apps Nativas de LeoraOS.</h2>
+          <p data-i18n="apps_sub">Instala el sistema completo o descarga solo las aplicaciones que quieras en cualquier Ubuntu, Debian o Linux Mint.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-pill active" data-cat="all" data-i18n="all">Todas</button>
+          <button class="filter-pill" data-cat="sys" data-i18n="sys">Sistema e IA</button>
+          <button class="filter-pill" data-cat="prod" data-i18n="prod">Productividad</button>
+          <button class="filter-pill" data-cat="media" data-i18n="media">Multimedia</button>
+          <button class="filter-pill" data-cat="creators" data-i18n="creators">Creadores</button>
+        </div>
+        <div class="apps-grid" id="apps-grid"></div>
+
+        <div class="iso-box" style="margin-top:26px;padding:24px 28px;">
+          <div class="iso-grid">
+            <div>
+              <span class="bento-tag">Repositorio Oficial APT · Ubuntu / Debian / Mint</span>
+              <h3 style="margin:0 0 6px;font-size:1.35rem;">Instala y actualiza con <code>apt</code></h3>
+              <p style="margin:0 0 12px;color:var(--muted);font-size:0.92rem;">Repositorio firmado con llave GPG oficial de LeoraOS. Ideal para mantener todas las LeoraApps actualizadas automáticamente.</p>
+              <div class="code-box" id="apt-cmd">curl -fsSL https://leoraos.pages.dev/apt/setup-leora-apt.sh | sudo bash -s -- https://leoraos.pages.dev/apt</div>
+            </div>
+            <div class="modal-actions" style="margin-top:0;justify-content:flex-end;">
+              <a class="btn btn-primary btn-sm" href="apt/setup-leora-apt.sh" download>⬇ Script APT</a>
+              <a class="btn btn-glass btn-sm" href="apt/leoraos-archive-keyring.gpg" download>🔑 Llave GPG</a>
+              <a class="btn btn-glass btn-sm" href="downloads/install-leora-app.sh" download>⚡ Instalador 1-App</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="movil">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>LeoraIOS 27 Pro · Tu Android en el ecosistema LeoraOS.</h2>
+          <p>Launcher estilo Liquid Glass con Drag &amp; Drop real, Carpetas, Widgets S/M/L/XXL, Centro de Control modular, Aitana Voz Viva, LocalSend oficial y 13 apps nativas sin nube obligatoria.</p>
+        </div>
+        <div class="iso-box">
+          <div class="iso-grid">
+            <div>
+              <span class="bento-tag">LeoraIOS 27 Pro · Suite Android Completa</span>
+              <h3 style="margin:0 0 8px;font-size:1.75rem;">Un paquete maestro o apps independientes</h3>
+              <p style="margin:0 0 16px;color:var(--muted);">Instala <strong>LeoraIOS 27 Pro</strong> (launcher completo con diagnóstico de hardware e instalador modular de las 13 apps) o descarga cada APK por separado: <strong>Aitana AI, Ragnarök de Leora 3D, LeoraChess 3D, LeoraAudiobooks (1,081 libros), LeoraLibros, LeoraMaps sin API key, LeoraHistorias GPS, LeoraTV y LeoraMusic</strong>.</p>
+              <div class="modal-actions">
+                <a class="btn btn-primary" href="downloads/LeoraIOS-Android.apk" download>Descargar LeoraIOS 27 Pro (.apk)</a>
+                <a class="btn btn-glass btn-sm" href="mobile/index.html#apps">Ver los 14 APKs + LocalSend</a>
+                <a class="btn btn-glass btn-sm" href="downloads/LeoraRagnarok-Android.apk" download>Ragnarök 3D (.apk)</a>
+                <a class="btn btn-glass btn-sm" href="downloads/leora-mobile-hub_1.0.0_all.deb" download>Puente PC (.deb)</a>
+              </div>
+            </div>
+            <div>
+              <span class="bento-tag">Qué incluye el ecosistema móvil</span>
+              <ol class="steps-list">
+                <li><strong>LeoraIOS 27 Pro:</strong> Drag &amp; Drop, Carpetas Liquid Glass, Vista Hoy, 9 Widgets (hasta XXL) y Fondos HSV.</li>
+                <li><strong>Continuidad real:</strong> LocalSend oficial (AirDrop multiplataforma), Portapapeles Universal y LeoraDeck.</li>
+                <li><strong>IA, Lectura y Juegos 3D:</strong> Aitana Voz Viva, Biblioteca de 1,081 libros, Ragnarök 3D y LeoraChess 3D.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="container">
+        <div class="section-hdr">
+          <h2 data-i18n="hw_title">Se adapta a tu hardware.</h2>
+          <p data-i18n="hw_sub">El asistente de LeoraOS detecta tu RAM y GPU automáticamente. Prueba qué perfil te recomienda:</p>
+        </div>
+        <div class="hw-panel">
+          <div class="hw-controls">
+            <button class="filter-pill hw-btn" data-profile="essential">4 – 8 GB RAM</button>
+            <button class="filter-pill hw-btn active" data-profile="standard">8 – 16 GB RAM</button>
+            <button class="filter-pill hw-btn" data-profile="pro">16 – 32 GB · GPU 6–12 GB</button>
+            <button class="filter-pill hw-btn" data-profile="ultra">32+ GB · Workstation GPU</button>
+          </div>
+          <div class="hw-result">
+            <div>
+              <span class="bento-tag" id="hw-ram">8 – 16 GB RAM</span>
+              <h3 id="hw-name" style="margin:0 0 8px;font-size:1.5rem;">LeoraOS Estándar (Equilibrado)</h3>
+              <p id="hw-desc" style="margin:0;color:var(--muted);"></p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="#iso" data-i18n="nav_iso">Descargar ISO</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="iso">
+      <div class="container">
+        <div class="section-hdr">
+          <h2 data-i18n="iso_title">Descarga LeoraOS 1 Flowers Gate.</h2>
+          <p data-i18n="iso_sub">Imagen ISO oficial alojada en Google Drive con verificación SHA-256 y guía rápida para crear tu USB.</p>
+        </div>
+        <div class="iso-box">
+          <div class="iso-grid">
+            <div>
+              <span class="bento-tag">Google Drive · Enlace Directo Oficial</span>
+              <h3 id="iso-name" style="margin:0 0 6px;font-size:1.85rem;">LeoraOS 1 Flowers Gate (1.0.0-LTS)</h3>
+              <p id="iso-meta" style="margin:0 0 18px;color:var(--muted);"></p>
+              <div class="code-box" id="iso-sha">SHA-256: …</div>
+              <div class="modal-actions">
+                <a class="btn btn-primary" id="iso-drive-btn" href="#" target="_blank" rel="noopener" data-i18n="iso_btn">Abrir ISO en Google Drive</a>
+                <button class="btn btn-glass btn-sm" id="iso-copy-sha">Copiar SHA-256</button>
+                <a class="btn btn-glass btn-sm" href="downloads/SHA256SUMS.txt" download>SHA256SUMS (.deb)</a>
+              </div>
+            </div>
+            <div>
+              <span class="bento-tag">Instalación en 3 pasos</span>
+              <ol class="steps-list">
+                <li><strong>Descarga la ISO</strong> desde Google Drive y verifica su huella SHA-256.</li>
+                <li><strong>Grábala en un USB (8 GB+)</strong> usando Ventoy, BalenaEtcher o Rufus.</li>
+                <li><strong>Arranca en modo Live</strong> y deja que el Asistente de LeoraOS ajuste el perfil ideal para tu PC.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="app-card-head">
+          <img class="app-icon" id="m-icon" src="assets/icons/leora-logo.svg" alt="">
+          <div>
+            <h3 id="m-title" style="margin:0;font-size:1.35rem;"></h3>
+            <div class="app-cat" id="m-sub"></div>
+          </div>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+      </div>
+      <p id="m-desc" style="color:var(--muted);margin-top:0;"></p>
+      <ul id="m-bullets" class="steps-list" style="margin-bottom:16px;"></ul>
+      <div class="code-box" id="m-cmd"></div>
+      <p id="m-sha" style="font-family:var(--font-mono);font-size:11px;color:var(--muted);word-break:break-all;margin:10px 0 0;"></p>
+      <div class="modal-actions">
+        <a class="btn btn-primary btn-sm" id="m-dl" href="#" download data-i18n="dl_deb">Descargar .deb</a>
+        <a class="btn btn-glass btn-sm" id="m-dl-rt" href="downloads/leora-runtime_1.0.0_all.deb" download data-i18n="dl_runtime">Descargar Runtime base</a>
+        <button class="btn btn-glass btn-sm" id="m-copy" data-i18n="copy_cmd">Copiar comando</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" data-i18n="footer">
+      LeoraOS 1 Flowers Gate · Creado por Hollman Leonardo en València · Software libre y modular.
+    </div>
+    <div class="container" style="margin-top:8px;font-size:13px">
+      <a href="privacy.html" style="color:#38bdf8;text-decoration:none">Política de Privacidad / Privacy Policy (Google Play)</a>
+    </div>
+  </footer>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

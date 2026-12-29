@@ -1,0 +1,19 @@
+name: leora-tv
+base: core22
+version: '1.0.0'
+summary: Cinema hub with live TV, series resume, Chromecast casting, and offline downlo
+description: |
+  LeoraTV offers a full-bleed cinema interface with live IPTV channels, series progress tracking, native Chromecast/Google TV remote control, and CPU-light offline downloads.
+grade: stable
+confinement: strict
+
+apps:
+  leora-tv:
+    command: usr/local/bin/leora-tv
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-tv:
+    plugin: dump
+    source: ../../site/downloads/leora-tv_1.0.0_all.deb
+    source-type: deb

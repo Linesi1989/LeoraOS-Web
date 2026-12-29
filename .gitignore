@@ -1,0 +1,7 @@
+# Ignorar binarios > 50 MB que superan el límite de GitHub Pages (publicar en GitHub Releases / Google Drive)
+site/downloads/LeoraIOS-Android.apk
+site/downloads/LeoraChess-Android.apk
+site/downloads/LeoraRagnarok-Android.apk
+*.iso
+__pycache__/
+.DS_Store

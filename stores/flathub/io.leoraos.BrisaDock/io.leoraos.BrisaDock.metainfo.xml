@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.leoraos.BrisaDock</id>
+  <name>BrisaDock</name>
+  <summary>Multi-monitor Liquid Glass dock with smooth magnification, folder stacks, and Applications drawer</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.leoraos">
+    <name>Hollman Leonardo (LeoraOS)</name>
+  </developer>
+  <description>
+    <p>BrisaDock is a floating multi-monitor desktop dock featuring Liquid Glass styling, smooth zoom magnification, interactive folder stacks, and a cursor-aware Applications launcher.</p>
+  </description>
+  <launchable type="desktop-id">leora-brisadock.desktop</launchable>
+  <url type="homepage">https://leoraos.pages.dev</url>
+  <content_rating type="oars-1.1" />
+  <keywords>
+    <keyword>dock</keyword>
+    <keyword>launcher</keyword>
+    <keyword>panel</keyword>
+    <keyword>liquid glass</keyword>
+    <keyword>leoraos</keyword>
+  </keywords>
+  <releases>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>Initial public release of BrisaDock from LeoraOS 1 Flowers Gate LTS.</p>
+      </description>
+    </release>
+  </releases>
+</component>

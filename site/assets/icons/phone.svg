@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="55%" stop-color="#10B981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+    <linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/><stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="100%" stop-color="#000000" stop-opacity="0.35"/></linearGradient>
+  </defs>
+  <rect x="16" y="14" width="224" height="224" rx="56" fill="url(#base)"/>
+  <path d="M92 66 C82 66 74 74 74 84 C74 140 116 182 172 182 C182 182 190 174 190 164 V142 C190 134 184 128 176 128 L152 124 C146 123 140 126 137 132 L130 142 C117 135 107 125 100 112 L110 105 C116 102 119 96 118 90 L114 66 Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <rect x="19" y="17" width="218" height="92" rx="48" fill="url(#spec)"/>
+  <rect x="17.5" y="15.5" width="221" height="221" rx="54.5" fill="none" stroke="url(#bevel)" stroke-width="3"/>
+</svg>

@@ -1,0 +1,135 @@
+Package: leora-aitana
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: leora-runtime, python3-pyqt5, ffmpeg
+Filename: pool/main/leora-aitana_1.0.0_all.deb
+Size: 466334
+MD5sum: 24ba84dca19d522f830981c933024188
+SHA1: 667bd529a8e20b18ec3ff9dee249582c9d24df1a
+SHA256: 135b15ced491e54701faf84eafc1bc997d9103fc1235153c641f7dc5896ea1cf
+Section: utils
+Priority: optional
+Description: Aitana AI
+ Asistente de voz local-first con Skydive Pilot, Cicada intérprete de llamadas, FreeLLM Router y Segundo Cerebro.
+
+Package: leora-brisadock
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: python3, python3-pyside6.qtwidgets | python3-venv
+Filename: pool/main/leora-brisadock_1.0.0_all.deb
+Size: 100904
+MD5sum: 96505ad8a0f8b33c3e7e4770a46ed95f
+SHA1: 074d0eff561583e7d7413451b45e76ecfa0a4d92
+SHA256: 566d55b29f43197ad6250df8d6f7a22146bf97f2f51a1de2a631d1339e0a35de
+Section: utils
+Priority: optional
+Description: BrisaDock
+ Dock flotante Liquid Glass multimonitor con magnificación, pilas de carpetas y panel de Aplicaciones.
+
+Package: leora-finder
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: leora-runtime, python3-pyqt5
+Filename: pool/main/leora-finder_1.0.0_all.deb
+Size: 43936
+MD5sum: 7da37d8aa29d96e5e74107eefb837815
+SHA1: 34c49dd60b4ab7c0af38b3a4ad5132a16e92334b
+SHA256: ac037d721951447a0e5f0632a0c9b1659294fbb30f180d0de7a0cbd849670552
+Section: utils
+Priority: optional
+Description: LeoraFinder
+ Gestor de archivos Liquid Glass con Cover Flow, columnas Miller, vista rápida y alertas siempre encima.
+
+Package: leora-mobile-hub
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: leora-runtime, python3-pyqt5
+Filename: pool/main/leora-mobile-hub_1.0.0_all.deb
+Size: 1980872
+MD5sum: 9f0769335716beb2e6a92318510d5c72
+SHA1: 033d63a88a1e3977a1dce6e206515c19bbf865e2
+SHA256: ccffae603ce3dacde06d608ea91cac51483a6a02fc133770629b41f684e3ae10
+Section: utils
+Priority: optional
+Description: Leora Ecosistema Móvil
+ Puente Continuity PC <-> Android/Tablet: portapapeles universal, LeoraDrop Wi-Fi, mando multimedia y personalización Flowers Gate.
+
+Package: leora-music
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: leora-runtime, python3-pyqt5, mpv | vlc, ffmpeg
+Filename: pool/main/leora-music_1.0.0_all.deb
+Size: 45678
+MD5sum: 2dd18fc2032d7f486d4f94dddbd0e733
+SHA1: 5b52e71b55c73ed3fbd8b4f1aa54d095e86e801b
+SHA256: 70423c592a59b0bd2aeccaeb45d51d60dbb6c99e44c540596ee6e0361ae603fe
+Section: utils
+Priority: optional
+Description: Leora Música
+ Reproductor musical Liquid Glass con letras sincronizadas .lrc offline, crossfade y descargas en cola.
+
+Package: leora-runtime
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: python3, python3-pyqt5, python3-pil, ffmpeg
+Filename: pool/main/leora-runtime_1.0.0_all.deb
+Size: 247286
+MD5sum: d995e3245b28bec0d7ed5da3c3924860
+SHA1: 434685ebcb29446839e1691f4abe032d87d25cf7
+SHA256: 9f727aea2d745d92ceb4444eb13d929c84a5b80047dd93699a9adeaa6f5776a7
+Section: utils
+Priority: optional
+Description: LeoraOS Core Runtime
+ Bibliotecas Liquid Glass (leora_ui, ui_v6), LeoCast, gestor offline compartido, LeoraFix y CLI leora-ctl.
+
+Package: leora-shorts-studio
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: python3, python3-pil, ffmpeg
+Filename: pool/main/leora-shorts-studio_1.0.0_all.deb
+Size: 19780
+MD5sum: 12af5fbae372d29183ac747b1c1accc4
+SHA1: e78b5cb6f509a08585535a9c3e6493df7445a197
+SHA256: a36a5aa64f42b8a6ac930167a1f52b8febcd05b4204669e178b0d9506278918d
+Section: utils
+Priority: optional
+Description: ShortsStudio
+ Fábrica local gratuita de YouTube Shorts (9:16) y vídeos largos (16:9) con subtítulos karaoke y YouTube API v3.
+
+Package: leora-spotlight
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: leora-runtime, python3-pyqt5
+Filename: pool/main/leora-spotlight_1.0.0_all.deb
+Size: 15048
+MD5sum: 3b972cdacc0b02e47ffea5fab1dec036
+SHA1: 8943d2d516c7d2b340f6708b4aaed39636c26f21
+SHA256: f0383293c36ab584cddea64724925393702c4c5b81262f8b9b7a7c1029859c83
+Section: utils
+Priority: optional
+Description: Leora Buscar (Spotlight)
+ Buscador flotante multimonitor de apps, archivos, notas, calculadora y acciones rápidas.
+
+Package: leora-tv
+Version: 1.0.0
+Architecture: all
+Maintainer: Hollman Leonardo <leoraos@local>
+Depends: leora-runtime, python3-pyqt5, mpv | vlc, ffmpeg
+Filename: pool/main/leora-tv_1.0.0_all.deb
+Size: 41258
+MD5sum: a4d850e9500a0f2336935465ab150a8c
+SHA1: ab28ffd30479af2443ca9f0f201e11190f89e92b
+SHA256: d93bef4fcf2f4d671bd7547b007dea82e55eaf168fff51f92d6ffb356464eaf8
+Section: utils
+Priority: optional
+Description: LeoraTV
+ Centro multimedia estilo Apple TV+ con TV en vivo, series, reanudación exacta y descargas Sin conexión.
+

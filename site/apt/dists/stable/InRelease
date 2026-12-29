@@ -1,0 +1,45 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64 all
+Codename: flowers-gate
+Components: main
+Date: Sun, 27 Dec 2026 01:01:36 +0000
+Description: LeoraOS 1 Flowers Gate Official Native Apps APT Repository
+Label: LeoraOS Official
+Origin: LeoraOS
+Suite: stable
+MD5Sum:
+ ab912e7f9c9c986e6cad62e32cb59c8d             4887 main/binary-all/Packages
+ a1ced47a0be56bccdfe7f12da06fa18a             1983 main/binary-all/Packages.gz
+ ab912e7f9c9c986e6cad62e32cb59c8d             4887 main/binary-amd64/Packages
+ a1ced47a0be56bccdfe7f12da06fa18a             1983 main/binary-amd64/Packages.gz
+SHA1:
+ 58809f26aa0d05071c0943d53d394e814be1f6d6             4887 main/binary-all/Packages
+ 0640d0febe7608142331b2398bdad68954ddf37a             1983 main/binary-all/Packages.gz
+ 58809f26aa0d05071c0943d53d394e814be1f6d6             4887 main/binary-amd64/Packages
+ 0640d0febe7608142331b2398bdad68954ddf37a             1983 main/binary-amd64/Packages.gz
+SHA256:
+ db3baea07a3c99c53cd7e6a7f073a9f2f18ba1a2e1a79bcf611c9cfd6db146e2             4887 main/binary-all/Packages
+ 0b7abfa0c0ddc1acb912f8a8dce71b55d5d8794650ce3195d7a5518ddcd77345             1983 main/binary-all/Packages.gz
+ db3baea07a3c99c53cd7e6a7f073a9f2f18ba1a2e1a79bcf611c9cfd6db146e2             4887 main/binary-amd64/Packages
+ 0b7abfa0c0ddc1acb912f8a8dce71b55d5d8794650ce3195d7a5518ddcd77345             1983 main/binary-amd64/Packages.gz
+SHA512:
+ a32f03acd477e2dfc5df208f4aecbad84da28c7fcf2806b7a90f00c78ae4a9741df9cec0c23785426303542a5151bded409e5c818887bbdb032f1f0b41f10aba             4887 main/binary-all/Packages
+ eac9e9e572bc89770f236d3b1c1006883c8fd1177ae330eeec6065ce67ab249e1f03b992090b2fbd7b2cbe04c96da7db4c03666d1531db8e6e5887902b4c7c62             1983 main/binary-all/Packages.gz
+ a32f03acd477e2dfc5df208f4aecbad84da28c7fcf2806b7a90f00c78ae4a9741df9cec0c23785426303542a5151bded409e5c818887bbdb032f1f0b41f10aba             4887 main/binary-amd64/Packages
+ eac9e9e572bc89770f236d3b1c1006883c8fd1177ae330eeec6065ce67ab249e1f03b992090b2fbd7b2cbe04c96da7db4c03666d1531db8e6e5887902b4c7c62             1983 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCAAdFiEElBWlzL5dR25DTEqtYAy2D7AmjXwFAmswY3AACgkQYAy2D7Am
+jXyplgv8D88umaLPpqzOvPUL7j2pj8FuByfN3jlu/ulwyPIy/2rCZB2VGAt/iO2p
+wbvvxbalekKTbPhO4+HRMb3QB3DVkYcO5Zt9b+Vb0nuDR1ESSXBLckbPfo5ATi1D
+I7xcgUwqiMSLA5oToA54E5tp4kn6wTQJH2i+wiGk42GN9eiK26ZTRbXSUWam6AFY
+jfL7dGDOSjAyfFdi2oVDg93WkVVUwG++YBe7tNo6JofdgFxbnY2K09Ht3GQScfax
+9xabC/NVT3m7KIkQw+j3H7R7O5+WvGMVanNTwE97/kvUl6lED5W2fAvpnI39QEBw
+x6zaJKsSd6iodgA7Clw94dESbF4k52Ztj5xS+j+bIkpTrvAjkILo8ea/c9Vsn7dq
+CPCnEvnrQ7vjo52MlHjCgZX4B4u5074ZEzImczjWg2w+2ts8NzI5wNQkBLZpotJZ
+yC6SFShxuH2PEsd7OfEBZ3odair7RqTACt1nu/XNqioUXs9cyA3QV7mdLevZlSZq
+hpr4O4E5
+=8dfH
+-----END PGP SIGNATURE-----

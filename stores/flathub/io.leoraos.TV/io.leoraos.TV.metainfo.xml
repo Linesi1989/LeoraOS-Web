@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.leoraos.TV</id>
+  <name>LeoraTV</name>
+  <summary>Cinema hub with live TV, series resume, Chromecast casting, and offline downloads</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.leoraos">
+    <name>Hollman Leonardo (LeoraOS)</name>
+  </developer>
+  <description>
+    <p>LeoraTV offers a full-bleed cinema interface with live IPTV channels, series progress tracking, native Chromecast/Google TV remote control, and CPU-light offline downloads.</p>
+  </description>
+  <launchable type="desktop-id">leora-tv.desktop</launchable>
+  <url type="homepage">https://leoraos.pages.dev</url>
+  <content_rating type="oars-1.1" />
+  <keywords>
+    <keyword>tv</keyword>
+    <keyword>video</keyword>
+    <keyword>chromecast</keyword>
+    <keyword>offline</keyword>
+    <keyword>leoraos</keyword>
+  </keywords>
+  <releases>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>Initial public release of LeoraTV from LeoraOS 1 Flowers Gate LTS.</p>
+      </description>
+    </release>
+  </releases>
+</component>

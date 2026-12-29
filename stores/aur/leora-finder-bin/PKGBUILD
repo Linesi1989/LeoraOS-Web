@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo <release@leoraos.org>
+pkgname=leora-finder-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Liquid Glass file manager with Cover Flow, Miller columns, Quick Look, and always-on-top dialogs"
+arch=('any')
+url="https://leoraos.pages.dev"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
+source=("https://leoraos.pages.dev/downloads/leora-finder_${pkgver}_all.deb")
+sha256sums=('44ab7ea1e8dfe0929a136a414434f01c96b31fb9b25686c42192cdb7cda4953f')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

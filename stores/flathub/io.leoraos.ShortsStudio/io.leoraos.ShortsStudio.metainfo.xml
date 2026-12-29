@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.leoraos.ShortsStudio</id>
+  <name>ShortsStudio</name>
+  <summary>Free local factory for 9:16 Shorts and 16:9 long-form videos with karaoke captions</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.leoraos">
+    <name>Hollman Leonardo (LeoraOS)</name>
+  </developer>
+  <description>
+    <p>ShortsStudio creates broadcast-loudness vertical Shorts and 16:9 widescreen videos offline using local neural TTS, word-level Whisper karaoke subtitles, editorial cards, and YouTube Data API v3 upload.</p>
+  </description>
+  <launchable type="desktop-id">leora-shorts-studio.desktop</launchable>
+  <url type="homepage">https://leoraos.pages.dev</url>
+  <content_rating type="oars-1.1" />
+  <keywords>
+    <keyword>video</keyword>
+    <keyword>shorts</keyword>
+    <keyword>youtube</keyword>
+    <keyword>whisper</keyword>
+    <keyword>ffmpeg</keyword>
+    <keyword>leoraos</keyword>
+  </keywords>
+  <releases>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>Initial public release of ShortsStudio from LeoraOS 1 Flowers Gate LTS.</p>
+      </description>
+    </release>
+  </releases>
+</component>

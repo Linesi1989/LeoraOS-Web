@@ -1,0 +1,23 @@
+app-id: io.leoraos.Finder
+runtime: org.kde.Platform
+runtime-version: '5.15-23.08'
+sdk: org.kde.Sdk
+command: leora-finder
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --filesystem=home
+modules:
+  - name: leora-finder
+    buildsystem: simple
+    build-commands:
+      - ar x leora-finder_1.0.0_all.deb
+      - tar -xf data.tar.* -C /app --strip-components=1
+      - install -Dm644 io.leoraos.Finder.metainfo.xml /app/share/metainfo/io.leoraos.Finder.metainfo.xml
+    sources:
+      - type: file
+        url: https://leoraos.pages.dev/downloads/leora-finder_1.0.0_all.deb
+        sha256: 44ab7ea1e8dfe0929a136a414434f01c96b31fb9b25686c42192cdb7cda4953f
+      - type: file
+        path: io.leoraos.Finder.metainfo.xml

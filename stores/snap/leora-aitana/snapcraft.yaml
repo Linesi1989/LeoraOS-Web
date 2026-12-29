@@ -1,0 +1,19 @@
+name: leora-aitana
+base: core22
+version: '1.0.0'
+summary: Local-first voice assistant with offline Ollama fallback, call interpreter, an
+description: |
+  Aitana AI runs local-first voice and text assistance with circuit-breaker FreeLLM routing, offline Ollama fallback, Cicada live call notes without cloud bots, and semantic Second Brain search.
+grade: stable
+confinement: strict
+
+apps:
+  leora-aitana:
+    command: usr/local/bin/leora-aitana
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-aitana:
+    plugin: dump
+    source: ../../site/downloads/leora-aitana_1.0.0_all.deb
+    source-type: deb

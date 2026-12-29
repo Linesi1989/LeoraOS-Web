@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.leoraos.MobileHub</id>
+  <name>Leora Mobile Ecosystem</name>
+  <summary>LAN Continuity bridge connecting Android phones and tablets with LeoraPC</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.leoraos">
+    <name>Hollman Leonardo (LeoraOS)</name>
+  </developer>
+  <description>
+    <p>Connect Android phones and tablets to your Linux PC over local Wi-Fi with Universal Clipboard, LeoraDrop Express file sharing, Handoff link opening, media remote controls, and Flowers Gate mobile customization.</p>
+  </description>
+  <launchable type="desktop-id">leora-mobile-hub.desktop</launchable>
+  <url type="homepage">https://leoraos.pages.dev</url>
+  <content_rating type="oars-1.1" />
+  <keywords>
+    <keyword>android</keyword>
+    <keyword>continuity</keyword>
+    <keyword>airdrop</keyword>
+    <keyword>clipboard</keyword>
+    <keyword>tablet</keyword>
+    <keyword>leoraos</keyword>
+  </keywords>
+  <releases>
+    <release version="1.0.0" date="2026-12-26">
+      <description>
+        <p>Initial public release of Leora Mobile Ecosystem from LeoraOS 1 Flowers Gate LTS.</p>
+      </description>
+    </release>
+  </releases>
+</component>

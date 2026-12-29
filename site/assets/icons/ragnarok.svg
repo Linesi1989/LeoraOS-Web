@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#312E81"/><stop offset="55%" stop-color="#1E1B4B"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="22%" r="74%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65"/><stop offset="100%" stop-color="#EF4444" stop-opacity="0"/></radialGradient>
+    <linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/><stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="100%" stop-color="#000000" stop-opacity="0.42"/></linearGradient>
+  </defs>
+  <rect x="16" y="14" width="224" height="224" rx="56" fill="url(#base)"/>
+  <rect x="16" y="14" width="224" height="224" rx="56" fill="url(#glow)"/>
+  <path d="M138 56 L82 136 H124 L114 198 L174 114 H132 Z" fill="#FDE047"/>
+  <rect x="19" y="17" width="218" height="92" rx="48" fill="url(#spec)"/>
+  <rect x="17.5" y="15.5" width="221" height="221" rx="54.5" fill="none" stroke="url(#bevel)" stroke-width="3"/>
+</svg>

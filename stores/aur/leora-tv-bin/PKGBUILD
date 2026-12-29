@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo <release@leoraos.org>
+pkgname=leora-tv-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Cinema hub with live TV, series resume, Chromecast casting, and offline downloads"
+arch=('any')
+url="https://leoraos.pages.dev"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-pyqt5' 'ffmpeg' 'leora-runtime-bin')
+source=("https://leoraos.pages.dev/downloads/leora-tv_${pkgver}_all.deb")
+sha256sums=('04a4c5c5d3530aee474416c303f080661f7b571d5cff4b7a6085a1ef9bbb96b5')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

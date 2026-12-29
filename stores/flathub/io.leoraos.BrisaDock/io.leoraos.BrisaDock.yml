@@ -1,0 +1,22 @@
+app-id: io.leoraos.BrisaDock
+runtime: org.kde.Platform
+runtime-version: '5.15-23.08'
+sdk: org.kde.Sdk
+command: brisadock-leora
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+modules:
+  - name: leora-brisadock
+    buildsystem: simple
+    build-commands:
+      - ar x leora-brisadock_1.0.0_all.deb
+      - tar -xf data.tar.* -C /app --strip-components=1
+      - install -Dm644 io.leoraos.BrisaDock.metainfo.xml /app/share/metainfo/io.leoraos.BrisaDock.metainfo.xml
+    sources:
+      - type: file
+        url: https://leoraos.pages.dev/downloads/leora-brisadock_1.0.0_all.deb
+        sha256: a2b15e82c26e31f65ebe30a742124dd53f08d1b6e01d9978b7c8d09c7533fbb9
+      - type: file
+        path: io.leoraos.BrisaDock.metainfo.xml

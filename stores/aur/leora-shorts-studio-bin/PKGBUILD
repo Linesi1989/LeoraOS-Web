@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo <release@leoraos.org>
+pkgname=leora-shorts-studio-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Free local factory for 9:16 Shorts and 16:9 long-form videos with karaoke captions"
+arch=('any')
+url="https://leoraos.pages.dev"
+license=('GPL-3.0-or-later')
+depends=('python' 'ffmpeg')
+source=("https://leoraos.pages.dev/downloads/leora-shorts-studio_${pkgver}_all.deb")
+sha256sums=('92edf60d8c667d57515ebed3ead753e4d6273021a3b799331ba92ee80ea2ebc7')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

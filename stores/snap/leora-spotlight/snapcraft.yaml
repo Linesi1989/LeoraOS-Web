@@ -1,0 +1,19 @@
+name: leora-spotlight
+base: core22
+version: '1.0.0'
+summary: Multi-monitor quick launcher for apps, files, notes, calculator, and system ac
+description: |
+  Leora Spotlight opens directly on the screen under your cursor to search applications, local files, calculations, notes, and LeoraOS actions in milliseconds.
+grade: stable
+confinement: strict
+
+apps:
+  leora-spotlight:
+    command: usr/local/bin/leora-spotlight
+    plugs: [desktop, desktop-legacy, wayland, x11, network, audio-playback, home]
+
+parts:
+  leora-spotlight:
+    plugin: dump
+    source: ../../site/downloads/leora-spotlight_1.0.0_all.deb
+    source-type: deb

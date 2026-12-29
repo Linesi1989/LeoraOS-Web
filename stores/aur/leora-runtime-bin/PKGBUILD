@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo <release@leoraos.org>
+pkgname=leora-runtime-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Shared Liquid Glass UI runtime, LeoCast, offline download manager, and LeoraFix CLI"
+arch=('any')
+url="https://leoraos.pages.dev"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-pyqt5' 'python-pillow' 'ffmpeg')
+source=("https://leoraos.pages.dev/downloads/leora-runtime_${pkgver}_all.deb")
+sha256sums=('97d72605fd19e7752acb25d2bfc8cecd4f7b1d7be8f885c1a7e2f5280bc2449e')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

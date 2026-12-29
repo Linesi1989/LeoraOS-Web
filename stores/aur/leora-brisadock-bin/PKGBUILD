@@ -1,0 +1,15 @@
+# Maintainer: Hollman Leonardo <release@leoraos.org>
+pkgname=leora-brisadock-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Multi-monitor Liquid Glass dock with smooth magnification, folder stacks, and Applications drawer"
+arch=('any')
+url="https://leoraos.pages.dev"
+license=('GPL-3.0-or-later')
+depends=('python' 'ffmpeg')
+source=("https://leoraos.pages.dev/downloads/leora-brisadock_${pkgver}_all.deb")
+sha256sums=('a2b15e82c26e31f65ebe30a742124dd53f08d1b6e01d9978b7c8d09c7533fbb9')
+
+package() {
+  bsdtar -xf "${srcdir}/data.tar."* -C "${pkgdir}/"
+}

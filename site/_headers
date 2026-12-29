@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/downloads/*.deb
+  Content-Type: application/vnd.debian.binary-package
+  Cache-Control: public, max-age=86400
+
+/apt/pool/main/*.deb
+  Content-Type: application/vnd.debian.binary-package
+  Cache-Control: public, max-age=86400
+
+/apt/leoraos-archive-keyring.gpg
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=3600
+
+/mobile/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+/mobile/sw.js
+  Cache-Control: no-cache
