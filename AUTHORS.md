@@ -1,4 +1,4 @@
 # Autoría — LeoraOS-Web
 
-- **Autor y creador:** Hollman Leonardo Ballen Atencia <linesielorigina@gmail.com> (@Linesi1989 · Proyecto LeoraOS)
+- **Autor y creador:** Leonardo (Proyecto LeoraOS · github.com/Linesi1989)
 - **Licencia:** GPL-3.0

@@ -1,0 +1,16 @@
+{
+  "source_inspiration": "https://github.com/HeyPuter/everything",
+  "description": "Curated 0-install Open Source Web Apps hub for LeoraOS (zero cloud lock-in, instant browser launch).",
+  "apps": [
+    {"id": "photopea", "name": "Photopea / MiniPaint", "replaces": "Photoshop", "category": "Diseño", "url": "https://viliusle.github.io/miniPaint/", "license": "MIT"},
+    {"id": "excalidraw", "name": "Excalidraw", "replaces": "Miro / Whiteboard", "category": "Diseño", "url": "https://excalidraw.com/", "license": "MIT"},
+    {"id": "diagrams", "name": "Draw.io (diagrams.net)", "replaces": "Visio / Lucidchart", "category": "Diseño", "url": "https://app.diagrams.net/", "license": "Apache-2.0"},
+    {"id": "ethercalc", "name": "EtherCalc / Grist", "replaces": "Excel / Sheets", "category": "Oficina", "url": "https://ethercalc.net/", "license": "MIT"},
+    {"id": "cryptpad", "name": "CryptPad Docs", "replaces": "Word / Google Docs", "category": "Oficina", "url": "https://cryptpad.fr/", "license": "AGPL-3.0"},
+    {"id": "jscad", "name": "JSCAD Web", "replaces": "AutoCAD / CAD 3D", "category": "Ingeniería", "url": "https://openjscad.xyz/", "license": "MIT"},
+    {"id": "jitsi", "name": "Jitsi Meet", "replaces": "Zoom / Teams", "category": "Comunicación", "url": "https://meet.jit.si/", "license": "Apache-2.0"},
+    {"id": "wavacity", "name": "Wavacity", "replaces": "Audacity / Audio", "category": "Audio", "url": "https://wavacity.com/", "license": "GPL-2.0"},
+    {"id": "pairdrop", "name": "PairDrop", "replaces": "AirDrop Web", "category": "Transferencia", "url": "https://pairdrop.net/", "license": "GPL-3.0"},
+    {"id": "everything", "name": "HeyPuter Everything (52+ apps)", "replaces": "Suite Web Completa", "category": "Ecosistema", "url": "https://github.com/HeyPuter/everything", "license": "AGPL-3.0"}
+  ]
+}

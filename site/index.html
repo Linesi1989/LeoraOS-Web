@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/showcase.css">
 </head>
 <body>
   <header class="site-nav">
@@ -18,12 +19,13 @@
         <span>LeoraOS</span>
       </a>
       <nav class="nav-links">
-        <a href="#ecosistema" data-i18n="nav_eco">Ecosistema</a>
-        <a href="#apps" data-i18n="nav_apps">19 Apps .deb</a>
-        <a href="#movil">Android &amp; Tablet</a>
-        <a href="#hardware" data-i18n="nav_hw">Hardware</a>
+        <a href="#video-tour">Vídeo Tour</a>
+        <a href="#navegador">Leora Web</a>
+        <a href="#sincronizar">Sincronizar</a>
+        <a href="#apps" data-i18n="nav_apps">19 Apps</a>
+        <a href="#juegos">Juegos</a>
+        <a href="#movil">Android &amp; TV</a>
         <a href="#iso" data-i18n="nav_iso">Descargar ISO</a>
-        <a href="https://github.com/Linesi1989" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="nav-controls">
         <button class="lang-pill active" data-lang="es">ES</button>
@@ -48,9 +50,70 @@
         </div>
         <div class="hero-metrics">
           <div class="metric-cell"><strong data-i18n="m1_v">0 €/mes</strong><span data-i18n="m1_l">100% libre y local</span></div>
-          <div class="metric-cell"><strong data-i18n="m2_v">ES · VA · EN</strong><span data-i18n="m2_l">Trilingüe nativo</span></div>
+          <div class="metric-cell"><strong data-i18n="m2_v">33 Idiomas</strong><span data-i18n="m2_l">Voz sin teclado ni ratón</span></div>
           <div class="metric-cell"><strong data-i18n="m3_v">19 .deb</strong><span data-i18n="m3_l">Repo APT + GitHub Releases</span></div>
           <div class="metric-cell"><strong data-i18n="m4_v">4 Perfiles</strong><span data-i18n="m4_l">Adaptado a tu PC</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video-tour">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Mira LeoraOS 1 Flowers Gate en acción.</h2>
+          <p>Recorrido real grabado del escritorio Liquid Glass, BrisaDock, Ajustes, Leora Web, Aitana IA, multimedia, juegos 3D y continuidad móvil.</p>
+        </div>
+        <div class="iso-box" style="padding:18px;">
+          <video controls playsinline preload="metadata" poster="assets/showcase/leoraos-tour-poster.jpg" style="width:100%;max-height:540px;border-radius:16px;background:#090d1a;display:block;">
+            <source src="assets/showcase/leoraos-tour.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="navegador">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Nuevo navegador Leora Web.</h2>
+          <p>Ligero, rápido y diseñado a medida para LeoraOS con estética Liquid Glass, Shields integrados y continuidad directa con tu móvil.</p>
+        </div>
+        <div class="iso-box">
+          <div class="iso-grid">
+            <div>
+              <span class="bento-tag">Leora Web · Linux + Android</span>
+              <h3 style="margin:0 0 8px;font-size:1.75rem;">Privacidad sin sacrificar velocidad</h3>
+              <p style="margin:0 0 16px;color:var(--muted);">Basado en WebKitGTK acelerado con <strong>Back/Forward Page Cache</strong>, Canvas 2D por GPU, bloqueo de anuncios y rastreadores (<strong>Shields</strong>), pestañas translúcidas adaptadas al tema Día/Noche de LeoraOS, modo privado real y tamaño optimizado automáticamente para pantallas de portátil.</p>
+              <div class="modal-actions">
+                <a class="btn btn-primary btn-sm" href="#iso">Incluido en LeoraOS ISO</a>
+                <a class="btn btn-glass btn-sm" href="downloads/LeoraWeb-Android.apk" download>Leora Web Android (.apk)</a>
+              </div>
+            </div>
+            <div>
+              <span class="bento-tag">Ventajas clave</span>
+              <ol class="steps-list">
+                <li><strong>Shields nativos:</strong> bloquea rastreadores y scripts invasivos sin extensiones pesadas.</li>
+                <li><strong>Cero telemetría:</strong> sin cuentas obligatorias ni envío de historial a la nube.</li>
+                <li><strong>Handoff PC ↔ Móvil:</strong> continúa cualquier pestaña abierta entre LeoraOS y LeoraWeb Android.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sincronizar">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Tutorial: cómo sincronizar LeoraOS con tus apps móviles.</h2>
+          <p>Todo funciona directamente por tu red Wi-Fi local o cable USB — sin servidores externos ni suscripciones.</p>
+        </div>
+        <div class="iso-box">
+          <ol class="steps-list">
+            <li><strong>1. Instala LeoraIOS 28.2 Pro en Android:</strong> abre <em>Ajustes → Móvil y LeoraDeck</em> en tu PC o descarga el APK desde aquí. Instala las 14 apps de la suite, activa el Launcher iOS 27 (separado de Recientes) y elige tu fondo animado <strong>LeoraMotion Live Wallpaper</strong>.</li>
+            <li><strong>2. Empareja Continuidad y LeoraDeck (PIN Wi-Fi o USB):</strong> introduce el PIN de 4 dígitos o escanea el QR de <em>Ajustes → Móvil y LeoraDeck</em> (puerto LAN <code>:8766</code> / <code>:8770</code>). Al instante tendrás control táctil Stream Deck, portapapeles universal y archivos vía LocalSend.</li>
+            <li><strong>3. Envía rutas de LeoraMaps PC al móvil:</strong> calcula cualquier trayecto en <em>LeoraMaps</em> de escritorio y pulsa <strong>«📱 Al móvil»</strong>. <em>LeoraMaps Android</em> recibirá la ruta por Wi-Fi e iniciará la <strong>guía GPS paso a paso en vivo por voz</strong>.</li>
+            <li><strong>4. Transmite y disfruta en Android TV:</strong> usa <em>LeoraTV (Android TV)</em> y <em>LeoraMusic (Android TV + Chromecast)</em> en tu televisor con mando a distancia o envía audio/vídeo al Chromecast en un toque.</li>
+          </ol>
         </div>
       </div>
     </section>
@@ -78,10 +141,102 @@
             <p>Análisis de espacio y duplicados en milisegundos, audio PipeWire sin chasquidos y diagnóstico transparente 1-clic con <code>leora-ctl fix</code>.</p>
           </div>
           <div class="bento-card bento-half">
-            <span class="bento-tag">Valencià · Español · English</span>
-            <h3>Trilingüe y modular desde el arranque.</h3>
-            <p>Instala la suite CraftSuite a la carta (Ofimática o Creatividad) y guarda tus modelos de IA en una partición dedicada <strong>IA Local</strong>.</p>
+            <span class="bento-tag">Control Hands-Free · 33 Idiomas de Voz</span>
+            <h3>Diseñado para usarse sin teclado ni ratón.</h3>
+            <p>Paquetes de idioma basados en los motores de voz reales (Faster-Whisper + Supertonic 3 44.1 kHz + Kokoro-82M + Piper): 7 idiomas con comandos directos hands-free y 26 idiomas globales offline.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capturas">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Así se ve LeoraOS 1 Flowers Gate en acción.</h2>
+          <p>Capturas reales del escritorio y apps nativas. Haz clic en cualquier imagen para verla en alta resolución.</p>
+        </div>
+        <div class="showcase-grid">
+          <article class="shot-card" data-lightbox="assets/showcase/cutefish-control-center.jpg" data-caption="Centro de Control flotante Liquid Glass 27 sin caja de fondo, transparencia pura ajustable en vivo y edición de controles.">
+            <div class="shot-media">
+              <img src="assets/showcase/cutefish-control-center.jpg" alt="Centro de Control Liquid Glass 27" loading="lazy">
+              <span class="shot-chip">Control Center · Liquid Glass</span>
+            </div>
+            <div class="shot-body">
+              <h3>Centro de Control flotante sin caja</h3>
+              <p>Cápsulas independientes con desenfoque circular KWin, modo Transparente puro sin distorsión, deslizador de cristal en vivo y botón Editar controles.</p>
+            </div>
+          </article>
+          <article class="shot-card" data-lightbox="assets/showcase/app-ajustes.jpg" data-caption="Leora Ajustes: modo Claro/Oscuro/Automático, opacidad Liquid Glass en vivo, estilo de widgets y tintado duotono personalizado de todos los iconos.">
+            <div class="shot-media">
+              <img src="assets/showcase/app-ajustes.jpg" alt="Leora Ajustes y Apariencia" loading="lazy">
+              <span class="shot-chip">Ajustes · Tintado de Iconos</span>
+            </div>
+            <div class="shot-body">
+              <h3>Personalización total y tintado de iconos</h3>
+              <p>Controla en tiempo real la opacidad Liquid Glass, el estilo de los 7 widgets de escritorio y aplica cualquier color personalizado a todos los iconos del sistema.</p>
+            </div>
+          </article>
+          <article class="shot-card" data-lightbox="assets/showcase/app-finder.jpg" data-caption="LeoraFinder: gestor de archivos nativo con columnas Miller, Cover Flow, Vista rápida, Multi-Cloud (Google Drive y Proton Drive) y LeoraDrop integrado.">
+            <div class="shot-media">
+              <img src="assets/showcase/app-finder.jpg" alt="LeoraFinder Gestor de Archivos" loading="lazy">
+              <span class="shot-chip">LeoraFinder · Multi-Cloud</span>
+            </div>
+            <div class="shot-body">
+              <h3>LeoraFinder con Nubes y Vista Rápida</h3>
+              <p>Navegación en Cuadrícula, Lista, Columnas Miller y Cover Flow, montaje nativo de Google Drive y Proton Drive, etiquetas y análisis de espacio acelerado en Rust.</p>
+            </div>
+          </article>
+          <article class="shot-card" data-lightbox="assets/showcase/app-music.jpg" data-caption="Leora Música: biblioteca local, radio en vivo, letras .lrc sin conexión, crossfade 4s, clientes nativos y proyección directa a Chromecast y Nest.">
+            <div class="shot-media">
+              <img src="assets/showcase/app-music.jpg" alt="Leora Música Liquid Glass" loading="lazy">
+              <span class="shot-chip">Leora Música · Cast + Offline</span>
+            </div>
+            <div class="shot-body">
+              <h3>Leora Música con Crossfade y Chromecast</h3>
+              <p>Biblioteca local + descargas offline, letras sincronizadas .lrc, clientes integrados (Spotify, YouTube Music, Deezer, SoundCloud), modo mini y control Cast nativo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="idiomas">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Paquetes de Idioma Certificados por Voz.</h2>
+          <p>Porque LeoraOS está pensado para operar sin teclado ni ratón, cada paquete de idioma está respaldado por motores reales de voz offline (ASR + TTS) sincronizados con Aitana y las apps.</p>
+        </div>
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <span class="bento-tag">Nivel 1 · Hands-Free Completo (7 Idiomas)</span>
+            <h3>Control total sin teclado ni ratón</h3>
+            <p>Comandos directos de clic, doble clic, dictado, pestañas, teclas, ventanas y micrófono + ASR Whisper + TTS neuronal + interfaz del sistema.</p>
+            <ul class="pkg-list">
+              <li><strong>Español (es)</strong> · Supertonic 3 (10 voces) + Kokoro (3) + Piper (5)</li>
+              <li><strong>English (en)</strong> · Supertonic 3 (10 voces) + Kokoro US/UK (28 voces)</li>
+              <li><strong>Français (fr), Português (pt), Italiano (it), Deutsch (de)</strong> · Whisper + Supertonic 3 / Kokoro</li>
+              <li><strong>Valencià / Català (ca@valencia)</strong> · Whisper nativo + UI 100% + paquete Piper <code>ca_ES</code></li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">Nivel 2 · Voz Offline Global (26 Idiomas)</span>
+            <h3>Motores Supertonic 3 + Kokoro-82M + Whisper</h3>
+            <p>Idiomas ya soportados en voz bidireccional (escucha + habla 100% local) y menús Qt5 del sistema listos en Ajustes.</p>
+            <ul class="pkg-list">
+              <li><strong>Asia y Medio Oriente:</strong> 日本語 (ja), 한국어 (ko), 中文 (zh · Kokoro 8 voces), हिन्दी (hi), العربية (ar), Türkçe (tr), Tiếng Việt (vi), Bahasa Indonesia (id).</li>
+              <li><strong>Europa Central, Norte y Este:</strong> Nederlands (nl), Polski (pl), Русский (ru), Українська (uk), Svenska (sv), Dansk (da), Suomi (fi), Čeština (cs), Magyar (hu), Română (ro), Ελληνικά (el) y 7 más.</li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">Cobertura Real por Aplicación</span>
+            <h3>Sincronización automática desde Ajustes</h3>
+            <p>Cambiar el paquete de idioma en <strong>Leora Ajustes → General</strong> actualiza automáticamente todo el ecosistema de voz.</p>
+            <ul class="pkg-list">
+              <li><strong>Aitana OS (Voz y Piloto):</strong> ASR Whisper + TTS Supertonic/Kokoro + Piloto Hands-Free en los 7 idiomas Nivel 1 y 33 idiomas en voz.</li>
+              <li><strong>LeoraHistorias GPS y LeoraMaps:</strong> narración histórica, Wikipedia y geocodificación adaptadas al idioma activo.</li>
+              <li><strong>LeoraAudiobooks y LeoraIOS Android:</strong> síntesis neuronal local multilingüe y launcher sincronizado.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -111,12 +266,204 @@
               <div class="code-box" id="apt-cmd">curl -fsSL https://linesi1989.github.io/LeoraOS-Web/apt/setup-leora-apt.sh | sudo bash -s -- https://linesi1989.github.io/LeoraOS-Web/apt</div>
             </div>
             <div class="modal-actions" style="margin-top:0;justify-content:flex-end;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" id="apt-copy-btn">📋 Copiar APT</button>
-              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/tag/v1.0.0-flowers-gate" target="_blank" rel="noopener">📦 19 .deb (Releases)</a>
-              <a class="btn btn-glass btn-sm" href="apt/leoraos-archive-keyring.gpg" download>🔑 Llave GPG</a>
-              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/tree/main/stores" target="_blank" rel="noopener">🐧 Flathub / AUR / Snap</a>
+              <button class="btn btn-primary btn-sm" id="apt-copy-btn">Copiar comando APT</button>
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/tag/v1.0.0-flowers-gate" target="_blank" rel="noopener">19 .deb (Releases)</a>
+              <a class="btn btn-glass btn-sm" href="apt/leoraos-archive-keyring.gpg" download>Llave GPG</a>
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/tree/main/stores" target="_blank" rel="noopener">Flathub / AUR / Snap</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paquetes">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Paquetes incluidos y núcleo nativo en Rust.</h2>
+          <p>Todo lo que viene preinstalado y preconfigurado en la ISO oficial de LeoraOS 1 Flowers Gate (Linux + puente Android + suite Windows).</p>
+        </div>
+        <div class="pkg-grid">
+          <article class="pkg-card">
+            <span class="bento-tag">Rust · 730 KB nativo</span>
+            <h3>Motor <code>leoos-fast</code></h3>
+            <p>Binario Rust puro sin dependencias pesadas que acelera las operaciones críticas del escritorio en milisegundos.</p>
+            <ul class="pkg-list">
+              <li><code>sec-audit</code>: auditoría de permisos, puertos TCP y fugas de secretos (&lt;200 ms).</li>
+              <li><code>cc-state</code> y <code>thermal</code>: telemetría instantánea del Centro de Control y sensores.</li>
+              <li><code>du</code>, <code>dups</code>, <code>procs</code> y <code>search</code>: escáner de disco, duplicados y Spotlight veloz.</li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">IA Local-First · 0 €/mes</span>
+            <h3>Aitana OS + Writing Tools</h3>
+            <p>Asistente completo con voz, visión de pantalla, reescritura instantánea y cero dependencia obligatoria de la nube.</p>
+            <ul class="pkg-list">
+              <li><strong>ASR offline:</strong> Whisper español integrado en la ISO + perfiles DSP expresivos.</li>
+              <li><strong>Writing Tools:</strong> reescritura, resumen y tono en &lt;2 s sobre cualquier texto seleccionado.</li>
+              <li><strong>FreeLLM Router + Ollama:</strong> conmutación automática a modelos locales sin Wi-Fi.</li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">Escritorio · KDE Plasma + KWin</span>
+            <h3>Liquid Glass 27 + BrisaDock</h3>
+            <p>Estética pulida de borde a borde sin esquinas cuadradas residuales ni congelamientos en X11/Wayland.</p>
+            <ul class="pkg-list">
+              <li><strong>BrisaDock 2.0:</strong> física spring 60 FPS, carpetas, vistas previas y multimonitor.</li>
+              <li><strong>7 Widgets sincronizados:</strong> reloj, clima, batería, calendario, notas, música y recordatorios.</li>
+              <li><strong>Tintado de iconos SVG:</strong> paleta personalizada + selector libre sincronizado al instante.</li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">Android · Continuity LAN</span>
+            <h3>LeoraIOS 27.8 + LeoraDeck</h3>
+            <p>Tu móvil y tu ordenador trabajan como un solo escritorio privado por Wi-Fi o USB, sin servidores externos.</p>
+            <ul class="pkg-list">
+              <li><strong>LeoraIOS SmartTint:</strong> arranque &lt;60 ms, caché WebP, iconos tintables y cristal sin blur.</li>
+              <li><strong>LeoraDeck endurecido:</strong> Stream Deck táctil con aprobaciones en vivo y auth segura por QR/USB.</li>
+              <li><strong>LeoraDrop / LocalSend:</strong> envío directo de archivos pesados en red local.</li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">Productividad · Modular</span>
+            <h3>CraftSuite + Repositorio APT</h3>
+            <p>Instalación modular según tu hardware y actualizaciones firmadas con llave GPG oficial de LeoraOS.</p>
+            <ul class="pkg-list">
+              <li><strong>CraftSuite a la carta:</strong> perfiles Essential, Estándar, Pro Creador y Ultra IA.</li>
+              <li><strong>LeoraFix (<code>leoos-ctl</code>):</strong> CLI unificado JSON y diagnóstico reparable en 1 clic.</li>
+              <li><strong>Secure Boot firmado:</strong> ISO híbrida UEFI + BIOS con shim firmado por Microsoft y GPT limpio.</li>
+            </ul>
+          </article>
+          <article class="pkg-card">
+            <span class="bento-tag">Multiplataforma · 17 Repos</span>
+            <h3>Suite Windows 10/11 (x64)</h3>
+            <p>Todas nuestras aplicaciones clave cuentan con lanzadores nativos para Windows y compilación automatizada en GitHub.</p>
+            <ul class="pkg-list">
+              <li><strong>Instaladores PowerShell:</strong> compilación reproducible y sin dependencias ocultas.</li>
+              <li><strong>GitHub Actions CI:</strong> empaquetado automático por repositorio en <code>Linesi1989</code>.</li>
+              <li><strong>Misma experiencia:</strong> Aitana, LeoraTV, LeoraMusic, LeoraFinder, Juegos y ShortsStudio.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="juegos">
+      <div class="container">
+        <div class="section-hdr">
+          <h2>Juegos nativos de LeoraOS — Capturas y Vídeo.</h2>
+          <p>Gráficos 3D acelerados, audio original sin APIs externas, partidas offline y soporte para Linux, Android y Windows.</p>
+        </div>
+
+        <div class="game-hero">
+          <div class="video-frame">
+            <video autoplay muted loop playsinline controls poster="assets/showcase/ragnarok-duel.jpg">
+              <source src="assets/showcase/ragnarok-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div>
+            <span class="bento-tag">Juego Insignia · Three.js 3D + Audio Propio</span>
+            <h3 style="margin:0 0 10px;font-size:1.8rem;">Ragnarök de Leora 3D</h3>
+            <p style="margin:0 0 14px;color:var(--muted);">Batallas tácticas de cartas en arenas mitológicas 3D animadas (Valhalla, Olimpo, Duat, Teotihuacán, Inframundo y Takamagahara) con constructor de mazos, IA adaptable y banda sonora orquestal propia.</p>
+            <ul class="pkg-list" style="margin-bottom:18px;">
+              <li>Arenas 3D con fondos animados y efectos de combate a 60 FPS.</li>
+              <li>Modo campaña, Bóveda de Cartas y Constructor de Mazos completo.</li>
+              <li>100% jugable offline sin anuncios invasivos ni compras obligatorias.</li>
+            </ul>
+            <div class="modal-actions" style="margin-top:0;">
+              <a class="btn btn-primary btn-sm" href="downloads/LeoraRagnarok-Android.apk" download>Descargar APK (Android)</a>
+              <a class="btn btn-glass btn-sm" href="#iso">Incluido en la ISO Linux</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="games-subgrid">
+          <article class="shot-card" data-lightbox="assets/showcase/ragnarok-title.jpg" data-caption="Ragnarök de Leora 3D — Pantalla de inicio y selección de panteones mitológicos.">
+            <div class="shot-media">
+              <img src="assets/showcase/ragnarok-title.jpg" alt="Ragnarök de Leora pantalla principal" loading="lazy">
+              <span class="shot-chip">Ragnarök · Inicio</span>
+            </div>
+            <div class="shot-body">
+              <h3>Panteones Mitológicos</h3>
+              <p>Seis mundos jugables con estética propia, invocaciones y efectos sonoros masterizados.</p>
+            </div>
+          </article>
+          <article class="shot-card" data-lightbox="assets/showcase/ragnarok-duel.jpg" data-caption="Ragnarök de Leora 3D — Duelo táctico en tablero 3D con cartas ilustradas y habilidades elementales.">
+            <div class="shot-media">
+              <img src="assets/showcase/ragnarok-duel.jpg" alt="Ragnarök de Leora duelo 3D" loading="lazy">
+              <span class="shot-chip">Ragnarök · Duelo 3D</span>
+            </div>
+            <div class="shot-body">
+              <h3>Combate Táctico en Vivo</h3>
+              <p>Tablero 3D fluido, animaciones de ataque y telemetría clara de energía y vida.</p>
+            </div>
+          </article>
+          <article class="shot-card" data-lightbox="assets/showcase/ragnarok-deck.jpg" data-caption="Ragnarök de Leora 3D — Constructor de Mazos con filtros por facción, coste y sinergia.">
+            <div class="shot-media">
+              <img src="assets/showcase/ragnarok-deck.jpg" alt="Ragnarök de Leora constructor de mazos" loading="lazy">
+              <span class="shot-chip">Ragnarök · Mazos</span>
+            </div>
+            <div class="shot-body">
+              <h3>Constructor de Mazos</h3>
+              <p>Personaliza tu estrategia combinando dioses, hechizos y reliquias desbloqueables.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="games-catalog-row">
+          <article class="pkg-card">
+            <div class="app-card-head">
+              <img class="app-icon" src="assets/icons/chess.svg" alt="LeoraChess 3D" loading="lazy">
+              <div>
+                <h3>LeoraChess 3D</h3>
+                <div class="plat-row" style="margin-top:4px;">
+                  <span class="plat-pill">Linux .deb</span>
+                  <span class="plat-pill win">Windows</span>
+                  <span class="plat-pill and">Android</span>
+                </div>
+              </div>
+            </div>
+            <p>Ajedrez 3D WebGL + modo 2D ligero con motor IA graduable, puzzles tácticos offline, análisis de jugadas y partidas locales por Wi-Fi.</p>
+            <div class="modal-actions" style="margin-top:auto;">
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-chess_1.0.0_all.deb" download>Linux .deb</a>
+              <a class="btn btn-glass btn-sm" href="downloads/LeoraChess-Android.apk" download>Android .apk</a>
+            </div>
+          </article>
+          <article class="pkg-card">
+            <div class="app-card-head">
+              <img class="app-icon" src="assets/icons/cards.svg" alt="LeoraCards" loading="lazy">
+              <div>
+                <h3>LeoraCards València</h3>
+                <div class="plat-row" style="margin-top:4px;">
+                  <span class="plat-pill">Linux .deb</span>
+                  <span class="plat-pill win">Windows</span>
+                  <span class="plat-pill and">Android</span>
+                </div>
+              </div>
+            </div>
+            <p>Suite de 8 solitarios clásicos (Klondike, FreeCell, Spider, Yukon, Aces Up y más) con baraja vectorial HiDPI Reyes de València, 5 mesas y 60 FPS reales.</p>
+            <div class="modal-actions" style="margin-top:auto;">
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-cards_1.0.0_all.deb" download>Linux .deb</a>
+              <a class="btn btn-glass btn-sm" href="downloads/LeoraCards-Android.apk" download>Android .apk</a>
+            </div>
+          </article>
+          <article class="pkg-card">
+            <div class="app-card-head">
+              <img class="app-icon" src="assets/icons/arcade.svg" alt="LeoraArcade" loading="lazy">
+              <div>
+                <h3>LeoraArcade</h3>
+                <div class="plat-row" style="margin-top:4px;">
+                  <span class="plat-pill">Linux .deb</span>
+                  <span class="plat-pill win">Windows</span>
+                  <span class="plat-pill and">Android</span>
+                </div>
+              </div>
+            </div>
+            <p>Centro arcade nativo sin barras de navegador, aceleración gráfica DMA-BUF y colección de clásicos retro instantáneos para sesiones rápidas sin internet.</p>
+            <div class="modal-actions" style="margin-top:auto;">
+              <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-arcade_1.0.0_all.deb" download>Linux .deb</a>
+              <a class="btn btn-glass btn-sm" href="downloads/LeoraArcade-Android.apk" download>Android .apk</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -134,10 +481,11 @@
               <h3 style="margin:0 0 8px;font-size:1.75rem;">Un paquete maestro o apps independientes</h3>
               <p style="margin:0 0 16px;color:var(--muted);">Instala <strong>LeoraIOS 27 Pro</strong> (launcher completo con diagnóstico de hardware e instalador modular de las 13 apps) o descarga cada APK por separado: <strong>Aitana AI, Ragnarök de Leora 3D, LeoraChess 3D, LeoraAudiobooks (1,081 libros), LeoraLibros, LeoraMaps sin API key, LeoraHistorias GPS, LeoraTV y LeoraMusic</strong>.</p>
               <div class="modal-actions">
-                <a class="btn btn-primary" href="downloads/LeoraIOS-Android.apk" download>Descargar LeoraIOS 27 Pro (.apk)</a>
+                <a class="btn btn-primary" href="downloads/LeoraIOS-Android.apk" download>Descargar LeoraIOS 28.2 Pro (.apk)</a>
+                <a class="btn btn-glass btn-sm" href="downloads/LeoraTV-Android-TV.apk" download>LeoraTV Android TV (.apk)</a>
+                <a class="btn btn-glass btn-sm" href="downloads/LeoraMusic-Android-TV.apk" download>LeoraMusic TV + Cast (.apk)</a>
+                <a class="btn btn-glass btn-sm" href="downloads/LeoraMaps-Android.apk" download>LeoraMaps GPS Vivo (.apk)</a>
                 <a class="btn btn-glass btn-sm" href="mobile/index.html#apps">Ver los 14 APKs + LocalSend</a>
-                <a class="btn btn-glass btn-sm" href="downloads/LeoraRagnarok-Android.apk" download>Ragnarök 3D (.apk)</a>
-                <a class="btn btn-glass btn-sm" href="https://github.com/Linesi1989/LeoraOS-Web/releases/download/v1.0.0-flowers-gate/leora-mobile-hub_1.0.0_all.deb" download>Puente PC (.deb)</a>
               </div>
             </div>
             <div>
@@ -235,6 +583,14 @@
     </div>
   </div>
 
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+      <button class="btn btn-glass btn-sm" id="lightbox-close" style="margin-top:10px;">Cerrar vista</button>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container" data-i18n="footer">
       LeoraOS 1 Flowers Gate · Creado por Hollman Leonardo en València · Software libre y modular.
@@ -246,5 +602,6 @@
 
   <script src="js/catalog.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/showcase.js"></script>
 </body>
 </html>

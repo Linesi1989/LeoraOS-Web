@@ -42,6 +42,10 @@
       const desc = app[`short_${curLang}`] || app.short_es;
       const card = document.createElement("article");
       card.className = "app-card";
+      const plats = (app.platforms || ["Linux"]).map((p) => {
+        const cls = p.startsWith("Win") ? "plat-pill win" : p.startsWith("And") ? "plat-pill and" : "plat-pill";
+        return `<span class="${cls}">${p}</span>`;
+      }).join("");
       card.innerHTML = `
         <div class="app-card-head">
           <img class="app-icon" src="${app.icon}" alt="${app.name}" loading="lazy">
@@ -50,6 +54,7 @@
             <div class="app-cat">${t(app.cat)}</div>
           </div>
         </div>
+        <div class="plat-row">${plats}</div>
         <p class="app-desc">${desc}</p>
         <div class="app-foot">
           <span>${sizeTxt}</span>
